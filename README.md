@@ -1,117 +1,110 @@
 ```markdown
-# 🚀 Projet-messenjer - Modern Messenger
+# 🚀 Projet-messenjer - Современный мессенджер
 
-<div align="center">
-  
-![Python](https://img.shields.io/badge/Python-3.9+-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.68+-green)
-![Kotlin](https://img.shields.io/badge/Kotlin-Android-orange)
-![Aiogram](https://img.shields.io/badge/Aiogram-3.0+-blue)
-
-</div>
-
-## 📁 Project Structure
+## 📁 Структура проекта
 
 ```
 Projet-messenjer/
-├── 📱 client/                 # Android App (Kotlin)
-│   └── ...
+├── 📱 client/                      # Android приложение (Kotlin)
+│   └── ...                         # Исходный код клиента
 │
-├── 🖥️ server/                 # FastAPI Server
-│   ├── 📦 app/
-│   │   ├── 🐍 __init__.py
-│   │   ├── 🚀 main.py
-│   │   ├── 🗄️ database.py
-│   │   ├── 📊 models.py
-│   │   ├── 📋 schemas.py
-│   │   ├── 🔗 dependencies.py
-│   │   └── 🛣️ routers/
-│   │       ├── 🔐 auth.py
-│   │       ├── 👥 users.py
-│   │       └── 💬 messages.py
-│   ├── 📋 requirements.txt
-│   └── 🐳 Dockerfile
+├── 🖥️ server/                      # FastAPI сервер (Python)
+│   ├── app/                        # Основное приложение
+│   │   ├── __init__.py
+│   │   ├── main.py                 # Главный файл FastAPI
+│   │   ├── database.py             # Работа с БД
+│   │   ├── models.py               # Модели данных
+│   │   ├── schemas.py              # Pydantic схемы
+│   │   ├── dependencies.py         # Зависимости приложения
+│   │   └── routers/                # Маршруты API
+│   │       ├── __init__.py
+│   │       ├── auth.py             # Аутентификация
+│   │       ├── users.py            # Пользователи
+│   │       └── messages.py         # Сообщения
+│   ├── requirements.txt            # Зависимости Python
+│   └── Dockerfile                  # Контейнеризация
 │
-├── 🤖 auth_bot/               # Telegram Auth Bot
-│   ├── 🎯 handlers/
-│   │   ├── 🏁 start.py
-│   │   ├── 📝 registration.py
-│   │   └── 👤 account.py
-│   ├── 🐍 __init__.py
-│   ├── 🚀 main.py
-│   ├── ⌨️ keyboards.py
-│   ├── 🗄️ database.py
-│   ├── ⚙️ config.py
-│   └── 📋 requirements.txt
+├── 🤖 auth_bot/                    # Telegram бот авторизации
+│   ├── handlers/                   # Обработчики сообщений
+│   │   ├── __init__.py
+│   │   ├── start.py                # /start команда
+│   │   ├── registration.py         # Регистрация
+│   │   └── account.py              # Управление аккаунтом
+│   ├── __init__.py
+│   ├── main.py                     # Главный файл бота
+│   ├── keyboards.py                # Инлайн-клавиатуры
+│   ├── database.py                 # Работа с БД
+│   ├── config.py                   # Конфигурация
+│   └── requirements.txt            # Зависимости бота
 │
-├── 🗄️ database/              # Database
-│   ├── 📊 migrations/
+├── 🗄️ database/                   # База данных
+│   ├── migrations/                 # Миграции БД
 │   │   ├── 001_init_tables.sql
 │   │   └── 002_add_telegram_auth.sql
-│   └── 🎯 init.sql
+│   └── init.sql                    # Инициализация БД
 │
-├── 📚 docs/                  # Documentation
-│   ├── 📖 API.md
-│   ├── 🤖 BOT.md
-│   └── 🛠️ SETUP.md
+├── 📚 docs/                       # Документация
+│   ├── API.md                     # API документация
+│   ├── BOT.md                     # Документация бота
+│   └── SETUP.md                   # Руководство установки
 │
-├── ⚙️ .github/
-│   └── 🔧 workflows/
-│       ├── 🚀 ci-cd.yml
-│       └── ✅ tests.yml
+├── ⚙️ .github/                    # GitHub Actions
+│   └── workflows/
+│       ├── ci-cd.yml              # CI/CD пайплайн
+│       └── tests.yml              # Автотесты
 │
-├── 🙈 .gitignore
-├── 🐳 docker-compose.yml
-└── 📖 README.md
+├── 🙈 .gitignore                  # Git ignore правила
+├── 🐳 docker-compose.yml          # Docker Compose
+└── 📖 README.md                   # Этот файл
 ```
 
-## 🚀 Quick Start
+## 🚀 Быстрый старт
 
 ```bash
-# Clone repository
+# Клонируйте репозиторий
 git clone https://github.com/Rima7856/Projet-messenjer.git
 cd Projet-messenjer
 
-# Create project structure
+# Создайте структуру проекта
 python create_structure.py
 
-# Setup environment
-echo "BOT_TOKEN=your_bot_token" > .env
+# Настройте окружение
+echo "BOT_TOKEN=ваш_токен_бота" > .env
 
-# Start with Docker
+# Запустите через Docker
 docker-compose up -d
 ```
 
-## 🛠️ Development
+## 🛠️ Разработка
 
 ```bash
-# Server dependencies
+# Зависимости сервера
 cd server && pip install -r requirements.txt
 
-# Bot dependencies  
+# Зависимости бота
 cd ../auth_bot && pip install -r requirements.txt
 
-# Run server
+# Запуск сервера
 cd server && uvicorn app.main:app --reload
 
-# Run bot
+# Запуск бота
 cd ../auth_bot && python main.py
 ```
 
-## 📊 System Components
+## 📊 Компоненты системы
 
-| Component | Tech Stack | Purpose |
-|-----------|------------|---------|
-| **📱 Client** | Kotlin, Android | Mobile messenger app |
+| Компонент | Технологии | Назначение |
+|-----------|------------|------------|
+| **📱 Client** | Kotlin, Android SDK | Мобильное приложение |
 | **🖥️ Server** | FastAPI, PostgreSQL | Backend API |
-| **🤖 Auth Bot** | Aiogram, Python | Telegram authentication |
-| **🗄️ Database** | PostgreSQL | Data storage |
+| **🤖 Auth Bot** | Aiogram, Python | Telegram-авторизация |
+| **🗄️ Database** | PostgreSQL | Хранение данных |
 
 ---
 
 <div align="center">
 
-**Developed by [Rima7856](https://github.com/Rima7856)** 👩‍💻
+**Разработано [Rima7856](https://github.com/Rima7856)** 👩‍💻
 
 </div>
 ```
