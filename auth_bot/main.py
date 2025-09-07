@@ -8,7 +8,7 @@ from keyboards import polkonf_pravilapolz,menu,noaccount,yesaccount
 
 
 import asyncio
-bot=Bot(token='')
+bot=Bot(token=id)
 dp=Dispatcher()
 @dp.message(Command('start'))
 async def start_handler(message:Message):
