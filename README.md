@@ -3,7 +3,8 @@
 
 ## 📁 Структура проекта
 
-"""
+
+```
 Projet-messenjer/
 ├── 📱 client/                      # Android приложение (Kotlin)
 │   └── ...                         # Исходный код клиента
@@ -56,7 +57,8 @@ Projet-messenjer/
 ├── 🙈 .gitignore                  # Git ignore правила
 ├── 🐳 docker-compose.yml          # Docker Compose
 └── 📖 README.md                   # Этот файл
-"""
+
+```
 
 ## 🚀 Быстрый старт
 
