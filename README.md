@@ -1,8 +1,6 @@
-```markdown
 # 🚀 Projet-messenjer - Современный мессенджер
 
 ## 📁 Структура проекта
-
 
 ```text
 Projet-messenjer/
@@ -57,7 +55,6 @@ Projet-messenjer/
 ├── 🙈 .gitignore                  # Git ignore правила
 ├── 🐳 docker-compose.yml          # Docker Compose
 └── 📖 README.md                   # Этот файл
-
 ```
 
 ## 🚀 Быстрый старт
@@ -109,4 +106,3 @@ cd ../auth_bot && python main.py
 **Разработано [Rima7856](https://github.com/Rima7856)** 👩‍💻
 
 </div>
-```
