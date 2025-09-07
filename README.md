@@ -4,7 +4,7 @@
 ## 📁 Структура проекта
 
 
-```
+```text
 Projet-messenjer/
 ├── 📱 client/                      # Android приложение (Kotlin)
 │   └── ...                         # Исходный код клиента
