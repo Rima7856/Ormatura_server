@@ -1,7 +1,7 @@
 from aiogram import Dispatcher, Bot, types
 from aiogram.types import Message, CallbackQuery
 from aiogram.filters import Command
-
+from emoji import emojize
 
 
 from keyboards import polkonf_pravilapolz,menu,noaccount,yesaccount
@@ -19,17 +19,17 @@ async def start_handler(message:Message):
 async def test_inline_k(callback:CallbackQuery):
     if callback.data=='agree':
         #функция,которая добавляет в БД : АЙДИ ПОЛЬЗОВАТЕЛЯ, ФЛАЖОК TRUE НА СОГЛАСИЕ С ПОЛ. КОНФ. И ПРАВИЛАМИ ПОЛЗ.
-        await callback.message.edit_text('Меню', reply_markup=await menu())
+        await callback.message.edit_text('Меню', reply_markup=menu())
     elif callback.data=='account':
         #проверка на наличие аккаунта в БД у пользователя
         if True:
-            await callback.message.edit_text('У Вас ещё нет аккаунта', reply_markup=await noaccount())
+            await callback.message.edit_text('У Вас ещё нет аккаунта', reply_markup=noaccount())
         else:
-            await callback.message.edit_text('Предложи идею/задай вопрос', reply_markup=await yesaccount())
+            await callback.message.edit_text('Предложи идею/задай вопрос', reply_markup=yesaccount())
     elif callback.data=='support':
         await callback.message.edit_text('Сообщи об ошибке')
     elif callback.data=='reg':
-        await callback.answer('Введите ник и пароль в формате: [НИК][ПРОБЕЛ][ПАРОЛЬ]')
+        await callback.message.edit_text('Введите ник и пароль в формате: [НИК][ПРОБЕЛ][ПАРОЛЬ]')
         #бот собирает сообщение пользваотеля,после чего разделяет его split и добаляет в бд
     elif callback.data=='changelogin':
         await callback.message.edit_text('Введите новый никнейм')
@@ -40,5 +40,5 @@ async def test_inline_k(callback:CallbackQuery):
 
 async def main():
     await dp.start_polling(bot)
-if __name__ == "__main__":
+if __name__ == "main":
     asyncio.run(main())

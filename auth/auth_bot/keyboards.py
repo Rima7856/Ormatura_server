@@ -1,17 +1,18 @@
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
 import asyncio
-async def polkonf_pravilapolz():
+from emoji import emojize
+def polkonf_pravilapolz():
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
 
-                [InlineKeyboardButton(text="Политика Конфиденциальности", url="https://www.mos.ru/")],
+                [InlineKeyboardButton(text=emojize("Политика Конфиденциальности:horse_racing:"), url="https://www.mos.ru/")],
                 [InlineKeyboardButton(text="Правила Пользования", url="https://www.mos.ru/")],
                 [InlineKeyboardButton(text="Согласен", callback_data="agree")]
         ]
     )
     return keyboard
 
-async def menu():
+def menu():
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
                 [InlineKeyboardButton(text="Аккаунт", callback_data="account")],
@@ -19,14 +20,14 @@ async def menu():
         ]
     )
     return keyboard
-async def noaccount():
+def noaccount():
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
                 [InlineKeyboardButton(text="Создать Аккаунт", callback_data="reg")]
         ]
     )
     return keyboard
-async def yesaccount():
+def yesaccount():
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
                 [InlineKeyboardButton(text="Изменить Ник", callback_data="changelogin")],
@@ -36,7 +37,7 @@ async def yesaccount():
     return keyboard
 
 
-async def nazadtomenu():
+def nazadtomenu():
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
                 [InlineKeyboardButton(text="Назад", callback_data="back")]
