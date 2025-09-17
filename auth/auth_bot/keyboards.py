@@ -7,7 +7,7 @@ def polkonf_pravilapolz():
 
                 [InlineKeyboardButton(text=emojize("Политика Конфиденциальности:horse_racing:"), url="https://www.mos.ru/")],
                 [InlineKeyboardButton(text="Правила Пользования", url="https://www.mos.ru/")],
-                [InlineKeyboardButton(text="Согласен", callback_data="agree")]
+                [InlineKeyboardButton(text="Подтвердить", callback_data="agree")]
         ]
     )
     return keyboard
