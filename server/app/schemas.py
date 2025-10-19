@@ -1,28 +1,36 @@
-from pydantic import BaseModel
+# app/schemas.py
 from datetime import datetime
+from pydantic import BaseModel
 
-# --- User ---
-class UserCreate(BaseModel):
+
+class UserBase(BaseModel):
     username: str
+
+
+class UserCreate(UserBase):
     password: str
 
-class UserOut(BaseModel):
+
+class UserResponse(UserBase):
     id: int
-    username: str
-    created_at: datetime
 
     class Config:
         orm_mode = True
 
-# --- Message ---
-class MessageCreate(BaseModel):
-    text: str
 
-class MessageOut(BaseModel):
+class MessageBase(BaseModel):
+    content: str
+
+
+class MessageCreate(MessageBase):
+    receiver_id: int
+
+
+class MessageResponse(MessageBase):
     id: int
-    text: str
     sender_id: int
-    created_at: datetime
+    receiver_id: int
+    timestamp: datetime
 
     class Config:
         orm_mode = True
