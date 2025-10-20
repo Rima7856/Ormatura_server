@@ -64,9 +64,6 @@ Projet-messenjer/
 git clone https://github.com/Rima7856/Projet-messenjer.git
 cd Projet-messenjer
 
-# Создайте структуру проекта
-python create_structure.py
-
 # Настройте окружение
 echo "BOT_TOKEN=ваш_токен_бота" > .env
 
@@ -84,7 +81,8 @@ cd server && pip install -r requirements.txt
 cd ../auth_bot && pip install -r requirements.txt
 
 # Запуск сервера
-cd server && uvicorn app.main:app --reload
+cd server
+python -m uvicorn app.main:app --reload
 
 # Запуск бота
 cd ../auth_bot && python main.py
