@@ -74,6 +74,12 @@ docker-compose up -d
 ## 🛠️ Разработка
 
 ```bash
+#Создание окружения
+python -m venv venv
+
+#Активация окружения
+venv\Scripts\activate  
+
 # Зависимости сервера
 cd server && pip install -r requirements.txt
 
