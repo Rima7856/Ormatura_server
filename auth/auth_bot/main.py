@@ -1,15 +1,18 @@
-from aiogram import Dispatcher, Bot, types
+from aiogram import Dispatcher, Bot, types, F
 from aiogram.types import Message, CallbackQuery
 from aiogram.filters import Command
-from emoji import emojize
+#from emoji import emoji_class
+from auth.auth_bot.bot_database import *
 
-
-from keyboards import polkonf_pravilapolz,menu,noaccount,yesaccount
+from keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
 from config import id_bot
 
 import asyncio
+
+
 bot=Bot(token=id_bot)
 dp=Dispatcher()
+user_temp_data = {}
 @dp.message(Command('start'))
 async def start_handler(message:Message):
     await message.answer('Нажимая на кнопку "Подтвердить" вы соглашаетесь с политикой конфиденциальности и правилами пользованиями ТГ-бота', reply_markup=polkonf_pravilapolz())
@@ -17,12 +20,13 @@ async def start_handler(message:Message):
 
 @dp.callback_query()
 async def test_inline_k(callback:CallbackQuery):
+    user_id = callback.from_user.id
     if callback.data=='agree':
         #функция,которая добавляет в БД : АЙДИ ПОЛЬЗОВАТЕЛЯ, ФЛАЖОК TRUE НА СОГЛАСИЕ С ПОЛ. КОНФ. И ПРАВИЛАМИ ПОЛЗ.
         await callback.message.edit_text('Меню', reply_markup=menu())
     elif callback.data=='account':
         #проверка на наличие аккаунта в БД у пользователя
-        if True:
+        if not user_in_db(user_id):
             await callback.message.edit_text('У Вас ещё нет аккаунта', reply_markup=noaccount())
         else:
             await callback.message.edit_text('Предложи идею/задай вопрос', reply_markup=yesaccount())
@@ -30,15 +34,71 @@ async def test_inline_k(callback:CallbackQuery):
         await callback.message.edit_text('Сообщи об ошибке')
     elif callback.data=='reg':
         await callback.message.edit_text('Введите ник и пароль в формате: [НИК][ПРОБЕЛ][ПАРОЛЬ]')
+        user_temp_data[user_id] = {"action": "registration"}
         #бот собирает сообщение пользваотеля,после чего разделяет его split и добаляет в бд
     elif callback.data=='changelogin':
         await callback.message.edit_text('Введите новый никнейм')
+        user_temp_data[user_id] = {"action": "change_username"}
         # бот собирает сообщение пользваотеля,после чего изменяет его ник в бд
     elif callback.data=='changepassword':
         await callback.message.edit_text('Введите новый пароль')
+        user_temp_data[user_id] = {"action": "change_password"}
         # бот собирает сообщение пользваотеля,после чего изменяет его пароль в бд
+
+
+@dp.message(F.text)  # ← НОВЫЙ обработчик
+async def handle_text_input(message: Message):
+    user_id = message.from_user.id
+    text = message.text.strip()
+
+    if user_id not in user_temp_data:
+        return
+
+    action = user_temp_data[user_id]["action"]
+
+    if action == "registration":
+        # Обработка регистрации
+        parts = text.split()
+        if len(parts) != 2:
+            await message.answer("❌ Неправильный формат. Введите: НИК ПАРОЛЬ")
+            return
+
+        username, password = parts
+        success, result_msg = register_user_tg_bot(user_id, username, password)
+
+        if success:
+            await message.answer(f"✅ {result_msg}", reply_markup=menu())
+        else:
+            await message.answer(f"❌ {result_msg}")
+
+        del user_temp_data[user_id]
+
+    # elif action == "change_username":
+    #     # Обработка смены никнейма
+    #     success, result_msg = await update_username(user_id, text)
+    #
+    #     if success:
+    #         await message.answer(f"✅ {result_msg}", reply_markup=menu())
+    #     else:
+    #         await message.answer(f"❌ {result_msg}")
+    #
+    #     del user_temp_data[user_id]
+    #
+    # elif action == "change_password":
+    #     # Обработка смены пароля
+    #     success, result_msg = await update_password(user_id, text)
+    #
+    #     if success:
+    #         await message.answer(f"✅ {result_msg}", reply_markup=menu())
+    #     else:
+    #         await message.answer(f"❌ {result_msg}")
+    #
+    #     del user_temp_data[user_id]
+
+
 
 async def main():
     await dp.start_polling(bot)
-if __name__ == "main":
+if __name__ == "__main__":
     asyncio.run(main())
+    print('Бот регистрации запущен')

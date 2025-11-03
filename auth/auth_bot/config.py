@@ -1,1 +1,2 @@
-id_bot='8222071677:AAF5pU_RsCULNa9CqkrsEMitPN6njcP1zek'
+id_bot='8513174661:AAF8cOCYuAKQNbGFmu-YphJp2fhjAZSPDsk'
+API_BASE_URL = "http://localhost:8000" # URL FastAPI приложения

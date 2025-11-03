@@ -4,6 +4,7 @@ from pydantic import BaseModel
 
 
 class UserBase(BaseModel):
+    user_id_tg_bot: int
     username: str
 
 
@@ -12,11 +13,15 @@ class UserCreate(UserBase):
 
 
 class UserResponse(UserBase):
-    id: int
+    id: str
 
     class Config:
         orm_mode = True
 
+class UserLogin(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserResponse
 
 class MessageBase(BaseModel):
     content: str
@@ -27,9 +32,9 @@ class MessageCreate(MessageBase):
 
 
 class MessageResponse(MessageBase):
-    id: int
-    sender_id: int
-    receiver_id: int
+    id: str
+    sender_id: str
+    receiver_id: str
     timestamp: datetime
 
     class Config:

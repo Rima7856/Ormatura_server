@@ -1,5 +1,5 @@
 # app/dependencies.py
-from .database import SessionLocal
+from general.database import SessionLocal
 
 def get_db():
     db = SessionLocal()

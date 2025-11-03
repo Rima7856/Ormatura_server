@@ -1,11 +1,11 @@
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
 import asyncio
-from emoji import emojize
+#from emoji import emoji
 def polkonf_pravilapolz():
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
 
-                [InlineKeyboardButton(text=emojize("Политика Конфиденциальности:horse_racing:"), url="https://www.mos.ru/")],
+                [InlineKeyboardButton(text="Политика Конфиденциальности🏇:", url="https://www.mos.ru/")],
                 [InlineKeyboardButton(text="Правила Пользования", url="https://www.mos.ru/")],
                 [InlineKeyboardButton(text="Подтвердить", callback_data="agree")]
         ]

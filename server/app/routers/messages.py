@@ -2,8 +2,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from jose import jwt, JWTError
-from .. import models, schemas
-from ..dependencies import get_db
+from .. import schemas
+from general import models
+from general.dependencies import get_db
 from ..routers.auth import SECRET_KEY, ALGORITHM
 from sqlalchemy import or_, select
 

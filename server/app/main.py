@@ -1,9 +1,9 @@
 # app/main.py
 from fastapi import FastAPI
-from .database import Base, engine
+from general.create_tables import create_tables
 from .routers import users, auth, messages
 
-Base.metadata.create_all(bind=engine)
+create_tables()
 
 app = FastAPI(title="Messenger API")
 
