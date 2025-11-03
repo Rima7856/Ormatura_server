@@ -109,6 +109,6 @@ cd ../auth_bot && python main.py
 
 <div align="center">
 
-**Разработано [Rima7856](https://github.com/Rima7856)** 👩‍💻
+**Разработано [Rima7856](https://github.com/Rima7856), [Mathew](https://github.com/matvejg23854-afk)** 👩‍💻
 
 </div>
