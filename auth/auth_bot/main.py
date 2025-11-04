@@ -73,17 +73,17 @@ async def handle_text_input(message: Message):
 
         del user_temp_data[user_id]
 
-    # elif action == "change_username":
-    #     # Обработка смены никнейма
-    #     success, result_msg = await update_username(user_id, text)
-    #
-    #     if success:
-    #         await message.answer(f"✅ {result_msg}", reply_markup=menu())
-    #     else:
-    #         await message.answer(f"❌ {result_msg}")
-    #
-    #     del user_temp_data[user_id]
-    #
+    '''elif action == "change_username":
+    #     Обработка смены никнейма
+        success, result_msg = await update_username(user_id, text)
+
+        if success:
+            await message.answer(f"✅ {result_msg}", reply_markup=menu())
+        else:
+            await message.answer(f"❌ {result_msg}")
+
+        del user_temp_data[user_id]'''
+
     # elif action == "change_password":
     #     # Обработка смены пароля
     #     success, result_msg = await update_password(user_id, text)
@@ -100,5 +100,8 @@ async def handle_text_input(message: Message):
 async def main():
     await dp.start_polling(bot)
 if __name__ == "__main__":
-    asyncio.run(main())
-    print('Бот регистрации запущен')
+    try:
+        print('Бот регистрации запущен')
+        asyncio.run(main())
+    except Exception as e:
+        print("Бот остановлен пользователем")
