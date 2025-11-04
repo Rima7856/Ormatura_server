@@ -101,9 +101,14 @@ python -m auth.auth_bot.main
 ^C
 
 # Если терминал завис,то в другом окне терминала пишем
-tasklist | findstr python
+tasklist | findstr python 
+# п.1
+
 taskkill /PID {здесь номер второго столбца перед Console} /F
 # Пример  taskkill /PID 27252 /F
+# п.2
+# Проверить, закончились процессы (п.1), если нет - п.2
+
 
 ```
 
