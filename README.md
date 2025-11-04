@@ -83,17 +83,28 @@ python -m venv venv
 venv\Scripts\activate  
 
 # Зависимости сервера
-cd server && pip install -r requirements.txt
+cd server 
+pip install -r requirements.txt
 
-# Зависимости бота
-cd ../auth_bot && pip install -r requirements.txt
+# Зависимости бота (из домашней директории cd .. после того шага)
 
-# Запуск сервера
-cd server
-python -m uvicorn app.main:app --reload
+cd auth/auth_bot 
+pip install -r requirements.txt
 
-# Запуск бота
-cd ../auth_bot && python main.py
+# Запуск сервера (из домашней директории cd .. (x2) после того шага)
+python -m uvicorn server.app.main:app --reload
+
+# Запуск бота  (можно запустить в другом окне терминала) (из домашней директории cd .. после того шага)
+python -m auth.auth_bot.main
+
+# Для отлючения сервера и бота надо Ctrl+C
+^C
+
+# Если терминал завис,то в другом окне терминала пишем
+tasklist | findstr python
+taskkill /PID {здесь номер второго столбца перед Console} /F
+# Пример  taskkill /PID 27252 /F
+
 ```
 
 ## 📊 Компоненты системы

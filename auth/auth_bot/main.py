@@ -4,8 +4,8 @@ from aiogram.filters import Command
 #from emoji import emoji_class
 from auth.auth_bot.bot_database import *
 
-from keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
-from config import id_bot
+from .keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
+from .config import id_bot
 
 import asyncio
 
