@@ -31,7 +31,7 @@ def register_user_tg_bot(user_id: int, username: str, password: str) -> tuple[bo
 
     return success, message_text
 
-
+#Написать ф-ии для изменения пароля и юзернейма
 
 
 

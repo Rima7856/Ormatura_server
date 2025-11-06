@@ -114,12 +114,12 @@ taskkill /PID {здесь номер второго столбца перед Co
 
 ## 📊 Компоненты системы
 
-| Компонент | Технологии | Назначение |
-|-----------|------------|------------|
-| **📱 Client** | Kotlin, Android SDK | Мобильное приложение |
-| **🖥️ Server** | FastAPI, PostgreSQL | Backend API |
-| **🤖 Auth Bot** | Aiogram, Python | Telegram-авторизация |
-| **🗄️ Database** | PostgreSQL | Хранение данных |
+| Компонент | Технологии                              | Назначение |
+|-----------|-----------------------------------------|------------|
+| **📱 Client** | Kotlin, Android SDK                     | Мобильное приложение |
+| **🖥️ Server** | FastAPI, PostgreSQL                     | Backend API |
+| **🤖 Auth Bot** | Aiogram, Python                         | Telegram-авторизация |
+| **🗄️ Database** | SQLalchemy: SQLlite(начало), PostgreSQL | Хранение данных |
 
 ---
 
