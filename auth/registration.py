@@ -7,9 +7,7 @@ pwd_context = CryptContext(schemes=["sha256_crypt"], deprecated="auto")
 
 
 """Возвращает: (успех, сообщение, данные)"""
-def register_user(user_id: int, username: str, password: str) -> tuple[bool, str, any]:
-
-    db = SessionLocal()
+def register_user(db: SessionLocal,user_id: int, username: str, password: str) -> tuple[bool, str, any]:
     try:
         # print(f"🔍 Получены данные для регистрации:")
         # print(f"   Telegram ID: {user_id}")
@@ -54,5 +52,5 @@ def register_user(user_id: int, username: str, password: str) -> tuple[bool, str
         print(f"❌ Тип ошибки: {type(e)}")
         db.rollback()
         return False, f"Внутренняя ошибка сервера: {str(e)}", None
-    finally:
-        db.close()
+    # finally:
+    #     db.close()
