@@ -1,11 +1,11 @@
-from aiogram import Dispatcher, Bot, types, F
+from aiogram import Dispatcher, Bot, F
 from aiogram.types import Message, CallbackQuery
 from aiogram.filters import Command
 #from emoji import emoji_class
 from auth.auth_bot.bot_database import *
 from .predloj import save_suggestion
 from .keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
-from .config import id_bot
+from auth.config import id_bot
 
 import asyncio
 
