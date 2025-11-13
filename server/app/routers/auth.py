@@ -7,9 +7,9 @@ from jose import jwt
 from datetime import datetime, timedelta
 
 from ..schemas import UserCreate, UserResponse
-from general.models import User
-from general.dependencies import get_db
-from general.registration import register_user
+from databases.models import User
+from databases.dependencies import get_db
+from auth.registration import register_user
 SECRET_KEY = "your-secret-key"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60

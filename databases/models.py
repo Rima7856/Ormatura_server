@@ -2,7 +2,7 @@
 from sqlalchemy import Column, String, ForeignKey, DateTime, Text, BigInteger
 from sqlalchemy.orm import relationship
 from datetime import datetime
-from general.database import Base
+from databases.database import Base
 import uuid
 
 

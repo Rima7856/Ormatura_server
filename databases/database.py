@@ -1,4 +1,4 @@
-# app/general.py
+# app/databases.py
 import os
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
@@ -8,7 +8,7 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, '../..'))
 db_path = os.path.join(project_root, 'DATABASE_MESSENGER', 'messenger.db')
 
-# Создаем папку general если её нет
+# Создаем папку databases если её нет
 os.makedirs(os.path.dirname(db_path), exist_ok=True)
 
 DATABASE_URL = f"sqlite:///{db_path}"

@@ -3,7 +3,7 @@ from aiogram.types import Message, CallbackQuery
 from aiogram.filters import Command
 #from emoji import emoji_class
 from auth.auth_bot.bot_database import *
-
+from .predloj import save_suggestion
 from .keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
 from .config import id_bot
 
@@ -32,6 +32,10 @@ async def test_inline_k(callback:CallbackQuery):
             await callback.message.edit_text('Предложи идею/задай вопрос', reply_markup=yesaccount())
     elif callback.data=='support':
         await callback.message.edit_text('Сообщи об ошибке')
+        user_temp_data[user_id] = {"action": "support"}
+    elif callback.data == 'back':
+        await callback.message.edit_text('Меню', reply_markup=menu())
+
     elif callback.data=='reg':
         await callback.message.edit_text('Введите ник и пароль в формате: [НИК][ПРОБЕЛ][ПАРОЛЬ]')
         user_temp_data[user_id] = {"action": "registration"}
@@ -48,7 +52,8 @@ async def test_inline_k(callback:CallbackQuery):
 
 @dp.message(F.text)  # ← НОВЫЙ обработчик
 async def handle_text_input(message: Message):
-    user_id = message.from_user.id
+    user = message.from_user
+    user_id = user.id
     text = message.text.strip()
 
     if user_id not in user_temp_data:
@@ -72,18 +77,23 @@ async def handle_text_input(message: Message):
             await message.answer(f"❌ {result_msg}")
 
         del user_temp_data[user_id]
+    elif action == 'support':
+        user_first_ser_names = f"{user.first_name} {user.last_name}" if user.last_name else user.first_name
+        username = user.username if user.username else ''
+        save_suggestion(user_id, username, user_first_ser_names, text)
+        await bot.send_message(chat_id = user_id, text = 'Ваше сообщение успешно отправлено разработчикам!')
+        del user_temp_data[user_id]
 
     '''elif action == "change_username":
-    #     Обработка смены никнейма
-        success, result_msg = await update_username(user_id, text)
+        #     Обработка смены никнейма
+            success, result_msg = await update_username(user_id, text)
 
-        if success:
-            await message.answer(f"✅ {result_msg}", reply_markup=menu())
-        else:
-            await message.answer(f"❌ {result_msg}")
+            if success:
+                await message.answer(f"✅ {result_msg}", reply_markup=menu())
+            else:
+                await message.answer(f"❌ {result_msg}")
 
-        del user_temp_data[user_id]'''
-
+            del user_temp_data[user_id]'''
     # elif action == "change_password":
     #     # Обработка смены пароля
     #     success, result_msg = await update_password(user_id, text)

@@ -1,12 +1,12 @@
 #from auth.create_id import create_id_f
 
 from passlib.context import CryptContext
-from general.registration import register_user
+from auth.registration import register_user
 
 # Импортируем из вашего существующего файла
-from general.database import SessionLocal  # ваша сессия БД
-from general.models import User  # ваши модели
-from general.create_tables import create_tables
+from databases.database import SessionLocal  # ваша сессия БД
+from databases.models import User  # ваши модели
+from databases.create_tables import create_tables
 
 create_tables()
 

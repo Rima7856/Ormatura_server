@@ -1,6 +1,6 @@
 # create_tables.py
-from general.database import engine
-from general.models import Base
+from databases.database import engine
+from databases.models import Base
 
 def create_tables():
     """Создает все таблицы в базе данных"""

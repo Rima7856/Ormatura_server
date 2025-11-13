@@ -1,6 +1,6 @@
 # app/main.py
 from fastapi import FastAPI
-from general.create_tables import create_tables
+from databases.create_tables import create_tables
 from .routers import users, auth, messages
 
 create_tables()

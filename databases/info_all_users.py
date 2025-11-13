@@ -1,5 +1,5 @@
-from general.database import SessionLocal
-from general.models import User
+from databases.database import SessionLocal
+from databases.models import User
 
 def get_all_users():
     """Получить всех пользователей"""
