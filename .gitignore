@@ -14,7 +14,7 @@ venv/
 .vscode/
 .idea/
 *.iml
-
+/databases/questions_from_id_user
 # OS
 .DS_Store
 Thumbs.db
