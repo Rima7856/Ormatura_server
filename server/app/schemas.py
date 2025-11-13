@@ -28,7 +28,7 @@ class MessageBase(BaseModel):
 
 
 class MessageCreate(MessageBase):
-    receiver_id: int
+    receiver_id: str
 
 
 class MessageResponse(MessageBase):
