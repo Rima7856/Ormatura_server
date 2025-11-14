@@ -27,7 +27,7 @@ def user_in_db(user_id: int) -> bool:
 
 def register_user_tg_bot(user_id: int, username: str, password: str) -> tuple[bool, str]:
     """Возвращает: (успех, сообщение, данные)"""
-    success, message_text, user_data = register_user(user_id, username, password)
+    success, message_text, user_data = register_user(db, user_id, username, password)
 
     return success, message_text
 
