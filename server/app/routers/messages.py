@@ -55,7 +55,7 @@ def send_message(
 
 @router.get("/conversation/{other_user_id}", response_model=list[schemas.MessageResponse])
 def get_conversation(
-        other_user_id: int,
+        other_user_id: str,
         token: str,
         db: Session = Depends(get_db)
 ):
