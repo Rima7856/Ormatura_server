@@ -29,7 +29,7 @@ def register_user(db: SessionLocal, user_id_tg_bot: int, username: str, password
         # Хешируем пароль
         hashed_password = pwd_context.hash(password)
         print("✅ Пароль захэширован")
-        created_at = datetime.now(ZoneInfo("Europe/Moscow"))
+        created_at = datetime.utcnow()
         # Создаем пользователя
         db_user = User(
             user_id_tg_bot=user_id_tg_bot,

@@ -15,9 +15,12 @@ class UserRegister(UserCreate):
 
 class UserResponse(UserBase):
     id: str
+    # user_id_tg_bot: int
+    username: str
+    created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class UserLogin(BaseModel):
     access_token: str
@@ -39,7 +42,7 @@ class MessageResponse(MessageBase):
     timestamp: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class InterlocutorResponse(BaseModel):
     id: str
