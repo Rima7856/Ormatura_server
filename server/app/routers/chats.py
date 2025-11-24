@@ -23,7 +23,7 @@ def get_user_dialogs(db, user_id):
             Message.receiver_id == user_id
         )
     ).all()
-
+п
     # получаем уникальных собеседников
     interlocutors = {}  # id → username
 
