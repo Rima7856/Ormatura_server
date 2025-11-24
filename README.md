@@ -1,8 +1,52 @@
-# 🚀 Projet-messenjer - Современный мессенджер
+# 🚀 Ormatura - Современный мессенджер
 
-**ИЗМЕНИТЬ СТРУКТУРУ!!!**
+
+## 🛠️ Разработка и 🚀 быстрый старт
+
+```bash
+# Создание окружения
+python -m venv venv
+
+# Активация окружения
+venv\Scripts\activate  
+
+# Зависимости сервера
+cd server 
+pip install -r requirements.txt
+
+# Зависимости бота (из домашней директории cd .. после того шага)
+
+cd auth/auth_bot 
+pip install -r requirements.txt
+
+# Запуск сервера (из домашней директории cd .. (x2) после того шага)
+python -m uvicorn server.app.main:app --reload
+
+# Запуск бота  (можно запустить в другом окне терминала) (из домашней директории cd .. после того шага)
+python -m auth.auth_bot.main
+
+# Для отлючения сервера и бота надо Ctrl+C
+^C
+
+# Если терминал завис,то в другом окне терминала пишем
+tasklist | findstr python 
+# п.1
+
+taskkill /PID {здесь номер второго столбца перед Console} /F
+# Пример  taskkill /PID 27252 /F
+# п.2
+# Проверить, закончились процессы (п.1), если нет - п.2
+ 
+taskkill /F /IM python.exe
+# Все сессии в терминале
+
+
+```
+Ошибки от пользователей: databases/questions_from_id_user
 
 ## 📁 Структура проекта
+
+**ИЗМЕНИТЬ СТРУКТУРУ!!!**
 
 ```text
 Projet-messenjer/
@@ -59,65 +103,12 @@ Projet-messenjer/
 └── 📖 README.md                   # Этот файл
 ```
 
-## 🚀 Быстрый старт
-
-```bash
-# Клонируйте репозиторий
-git clone https://github.com/Rima7856/Projet-messenjer.git
-cd Projet-messenjer
-
-# Настройте окружение
-echo "BOT_TOKEN=ваш_токен_бота" > .env
-
-# Запустите через Docker
-docker-compose up -d
-```
-
-## 🛠️ Разработка
-
-```bash
-# Создание окружения
-python -m venv venv
-
-# Активация окружения
-venv\Scripts\activate  
-
-# Зависимости сервера
-cd server 
-pip install -r requirements.txt
-
-# Зависимости бота (из домашней директории cd .. после того шага)
-
-cd auth/auth_bot 
-pip install -r requirements.txt
-
-# Запуск сервера (из домашней директории cd .. (x2) после того шага)
-python -m uvicorn server.app.main:app --reload
-
-# Запуск бота  (можно запустить в другом окне терминала) (из домашней директории cd .. после того шага)
-python -m auth.auth_bot.main
-
-# Для отлючения сервера и бота надо Ctrl+C
-^C
-
-# Если терминал завис,то в другом окне терминала пишем
-tasklist | findstr python 
-# п.1
-
-taskkill /PID {здесь номер второго столбца перед Console} /F
-# Пример  taskkill /PID 27252 /F
-# п.2
-# Проверить, закончились процессы (п.1), если нет - п.2
-
-
-```
-Ошибки от пользователей: databases/questions_from_id_user
 ## 📊 Компоненты системы
 
 | Компонент | Технологии                              | Назначение |
 |-----------|-----------------------------------------|------------|
 | **📱 Client** | Kotlin, Android SDK                     | Мобильное приложение |
-| **🖥️ Server** | FastAPI, PostgreSQL                     | Backend API |
+| **🖥️ Server** | FastAPI                                 | Backend API |
 | **🤖 Auth Bot** | Aiogram, Python                         | Telegram-авторизация |
 | **🗄️ Database** | SQLalchemy: SQLlite(начало), PostgreSQL | Хранение данных |
 

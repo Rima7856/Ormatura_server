@@ -4,12 +4,13 @@ from pydantic import BaseModel
 
 
 class UserBase(BaseModel):
-    user_id_tg_bot: int
     username: str
-
 
 class UserCreate(UserBase):
     password: str
+
+class UserRegister(UserCreate):
+    user_id_tg_bot: int
 
 
 class UserResponse(UserBase):
@@ -39,3 +40,7 @@ class MessageResponse(MessageBase):
 
     class Config:
         orm_mode = True
+
+class InterlocutorResponse(BaseModel):
+    id: str
+    username: str

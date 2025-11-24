@@ -33,3 +33,4 @@ class User(Base):
     # Отношения (правильные названия)
     messages_sent = relationship("Message", foreign_keys="Message.sender_id", back_populates="sender")
     messages_received = relationship("Message", foreign_keys="Message.receiver_id", back_populates="receiver")
+

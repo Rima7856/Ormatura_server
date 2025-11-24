@@ -6,7 +6,7 @@ from passlib.context import CryptContext
 from jose import jwt
 from datetime import datetime, timedelta
 
-from ..schemas import UserCreate, UserResponse
+from ..schemas import UserRegister, UserResponse, UserCreate
 from databases.models import User
 from databases.dependencies import get_db
 from auth.registration import register_user
@@ -28,10 +28,10 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
 
 # app/routers/auth.py
 @router.post("/register", response_model=UserResponse)
-def register(user: UserCreate,
+def register(user: UserRegister,
              db: Session = Depends(get_db),
              secret_key: str = Header(None, alias="X-Secret-Key")
-):
+             ):
 
     if SECRET_KEY_FOR_REGISTRATION != secret_key:
         raise HTTPException(status_code=403, detail='Forbideden')
