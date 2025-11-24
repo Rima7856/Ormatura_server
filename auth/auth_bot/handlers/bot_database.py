@@ -1,16 +1,14 @@
 #from auth.create_id import create_id_f
 
-from passlib.context import CryptContext
 from auth.registration import register_user
 
-# Импортируем из вашего существующего файла
+# Импортируем из существующего файла
 from databases.database import SessionLocal  # ваша сессия БД
 from databases.models import User  # ваши модели
 from databases.create_tables import create_tables
 
 create_tables()
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 db = SessionLocal()
 
@@ -36,12 +34,12 @@ def register_user_tg_bot(user_id: int, username: str, password: str) -> tuple[bo
 
 
 
-# def register_user(user_id: int, username: str, password: str) -> Tuple[bool, str]:
+# def register_user(user_id_tg_bot: int, username: str, password: str) -> Tuple[bool, str]:
 #     """Регистрирует пользователя в БД"""
 #     try:
 #         async with aiohttp.ClientSession() as session:
 #             data = {
-#                 "user_id_tg_bot": user_id,
+#                 "user_id_tg_bot": user_id_tg_bot,
 #                 "username": username,
 #                 "password": password
 #             }
@@ -69,12 +67,12 @@ def register_user_tg_bot(user_id: int, username: str, password: str) -> tuple[bo
 #     except Exception as e:
 #         return False, f"Ошибка соединения: {e}"
 # """Обновляет username пользователя"""
-# async def update_username(user_id: int, new_username: str) -> Tuple[bool, str]:
+# async def update_username(user_id_tg_bot: int, new_username: str) -> Tuple[bool, str]:
 #
 #     try:
 #         async with aiohttp.ClientSession() as session:
 #             data = {"username": new_username}
-#             async with session.put(f"{API_BASE_URL}/auth/user/{user_id}/username", json=data) as response:
+#             async with session.put(f"{API_BASE_URL}/auth/user/{user_id_tg_bot}/username", json=data) as response:
 #                 if response.status == 200:
 #                     return True, "Никнейм успешно изменен!"
 #                 else:
@@ -84,11 +82,11 @@ def register_user_tg_bot(user_id: int, username: str, password: str) -> tuple[bo
 #         return False, f"Ошибка соединения: {e}"
 #
 # """Получает данные пользователя по Telegram ID"""
-# async def get_user_by_tg_id(user_id: int) -> Optional[dict]:
+# async def get_user_by_tg_id(user_id_tg_bot: int) -> Optional[dict]:
 #
 #     try:
 #         async with aiohttp.ClientSession() as session:
-#             async with session.get(f"{API_BASE_URL}/auth/user/{user_id}") as response:
+#             async with session.get(f"{API_BASE_URL}/auth/user/{user_id_tg_bot}") as response:
 #                 if response.status == 200:
 #                     return await response.json()
 #                 return None
@@ -97,12 +95,12 @@ def register_user_tg_bot(user_id: int, username: str, password: str) -> tuple[bo
 #         return None
 #
 # """Обновляет пароль пользователя"""
-# async def update_password(user_id: int, new_password: str) -> Tuple[bool, str]:
+# async def update_password(user_id_tg_bot: int, new_password: str) -> Tuple[bool, str]:
 #
 #     try:
 #         async with aiohttp.ClientSession() as session:
 #             data = {"password": new_password}
-#             async with session.put(f"{API_BASE_URL}/auth/user/{user_id}/password", json=data) as response:
+#             async with session.put(f"{API_BASE_URL}/auth/user/{user_id_tg_bot}/password", json=data) as response:
 #                 if response.status == 200:
 #                     return True, "Пароль успешно изменен!"
 #                 else:

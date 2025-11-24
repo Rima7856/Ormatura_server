@@ -2,9 +2,9 @@ from aiogram import Dispatcher, Bot, F
 from aiogram.types import Message, CallbackQuery
 from aiogram.filters import Command
 #from emoji import emoji_class
-from auth.auth_bot.bot_database import *
-from .predloj import save_suggestion
-from .keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
+from auth.auth_bot.handlers.bot_database import *
+from auth.auth_bot.handlers.predloj import save_suggestion
+from auth.auth_bot.handlers.keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
 from auth.config import id_bot
 
 import asyncio
@@ -86,24 +86,24 @@ async def handle_text_input(message: Message):
 
     '''elif action == "change_username":
         #     Обработка смены никнейма
-            success, result_msg = await update_username(user_id, text)
+            success, result_msg = await update_username(user_id_tg_bot, text)
 
             if success:
                 await message.answer(f"✅ {result_msg}", reply_markup=menu())
             else:
                 await message.answer(f"❌ {result_msg}")
 
-            del user_temp_data[user_id]'''
+            del user_temp_data[user_id_tg_bot]'''
     # elif action == "change_password":
     #     # Обработка смены пароля
-    #     success, result_msg = await update_password(user_id, text)
+    #     success, result_msg = await update_password(user_id_tg_bot, text)
     #
     #     if success:
     #         await message.answer(f"✅ {result_msg}", reply_markup=menu())
     #     else:
     #         await message.answer(f"❌ {result_msg}")
     #
-    #     del user_temp_data[user_id]
+    #     del user_temp_data[user_id_tg_bot]
 
 
 
