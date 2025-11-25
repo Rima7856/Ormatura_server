@@ -2,15 +2,17 @@ from aiogram import Dispatcher, Bot, F
 from aiogram.types import Message, CallbackQuery
 from aiogram.filters import Command
 #from emoji import emoji_class
-from auth.auth_bot.handlers.bot_database import *
-from auth.auth_bot.handlers.predloj import save_suggestion
-from auth.auth_bot.handlers.keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
-from auth.config import id_bot
-
 import asyncio
 
+from .handlers.bot_database import *
+from .handlers.support import save_suggestion
+from .handlers.keyboards import polkonf_pravilapolz, menu, noaccount, yesaccount
+from auth.config import id_tg_bot
 
-bot=Bot(token=id_bot)
+
+
+
+bot=Bot(token=id_tg_bot)
 dp=Dispatcher()
 user_temp_data = {}
 @dp.message(Command('start'))

@@ -3,14 +3,13 @@ from sqlalchemy import Column, String, ForeignKey, DateTime, Text, BigInteger
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from databases.database import Base
-import uuid
+from .create_id import create_id_f
 
 
-# app/models.py
 class Message(Base):
     __tablename__ = "messages"
 
-    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    id = Column(String(36), primary_key=True, default=create_id_f)
     content = Column(Text, nullable=False)
     sender_id = Column(String(36), ForeignKey('users.id'), nullable=False)
     receiver_id = Column(String(36), ForeignKey('users.id'), nullable=False)
@@ -24,7 +23,7 @@ class Message(Base):
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    id = Column(String(36), primary_key=True, default=create_id_f)
     user_id_tg_bot = Column(BigInteger, unique=True, nullable=False)
     username = Column(String(50), unique=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)

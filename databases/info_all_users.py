@@ -22,5 +22,5 @@ for user in users:
     print(f"Password Hash: {len(user.hashed_password)*'*'}")
     now_utc = user.created_at
     now_moscow = now_utc.replace(tzinfo=ZoneInfo("UTC")).astimezone(ZoneInfo("Europe/Moscow"))
-    print(f"Created (Moscow): {now_moscow}")
+    print(f"Created (Moscow): {now_moscow}, UTC: {now_utc}")
     print("-" * 30)
