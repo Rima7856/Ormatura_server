@@ -11,8 +11,9 @@ create_tables()
 
 
 db = SessionLocal()
+# Файл auth/auth_bot/handlers/bot_database.py
 
-'''Пользователь в БД'''
+# Пользователь в БД
 def user_in_db(user_id: int) -> bool:
     try:
         user = db.query(User).filter(User.user_id_tg_bot == user_id).first()
@@ -20,7 +21,7 @@ def user_in_db(user_id: int) -> bool:
     finally:
         db.close()
 
-"""Регистрирует пользователя в БД"""
+# Регистрирует пользователя в БД
 
 
 def register_user_tg_bot(user_id: int, username: str, password: str) -> tuple[bool, str]:
