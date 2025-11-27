@@ -5,10 +5,10 @@
 
 ```bash
 # Создание окружения
-python -m .venv .venv
+python -m venv venv
 
 # Активация окружения
-.venv\Scripts\activate  
+venv\Scripts\activate  
 
 # Зависимости сервера
 cd server 

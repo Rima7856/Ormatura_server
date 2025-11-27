@@ -11,23 +11,64 @@ from auth.config import id_tg_bot
 
 
 
+def check_user_agree_privacy(user_has_agree_with_policy, user_id):
+    return not ((
+        not user_has_agree_with_policy[user_id]['has_agree_with_policy']
+        if 'has_agree_with_policy' in user_has_agree_with_policy[
+        user_id] else True
+    ) if user_id in user_has_agree_with_policy else True)
 
 bot=Bot(token=id_tg_bot)
 dp=Dispatcher()
+user_has_agree_with_policy = {}
 user_temp_data = {}
 @dp.message(Command('start'))
 async def start_handler(message:Message):
-    await message.answer('Нажимая на кнопку "Подтвердить" вы соглашаетесь с политикой конфиденциальности и правилами пользованиями ТГ-бота', reply_markup=polkonf_pravilapolz())
+    user_id = message.from_user.id
+    # Индефицируем согласие с политикой
+    if user_in_db(user_id):
+        user_has_agree_with_policy[user_id] = {'has_agree_with_policy': True}
 
+    flag_has_agree_policy = check_user_agree_privacy(user_has_agree_with_policy, user_id)
+
+    if not flag_has_agree_policy:
+        await message.answer('Нажимая на кнопку "Подтвердить" вы соглашаетесь с политикой конфиденциальности и правилами пользованиями ТГ-бота', reply_markup=polkonf_pravilapolz())
+    # Индефицируем согласие с политикой
+
+
+    else:
+        await message.answer('Меню', reply_markup=menu())
+
+@dp.message(Command('menu'))
+async def menu_handler(message:Message):
+    await message.answer('Меню', reply_markup=menu())
 
 @dp.callback_query()
 async def test_inline_k(callback:CallbackQuery):
     user_id = callback.from_user.id
-    if callback.data=='agree':
-        #функция,которая добавляет в БД : АЙДИ ПОЛЬЗОВАТЕЛЯ, ФЛАЖОК TRUE НА СОГЛАСИЕ С ПОЛ. КОНФ. И ПРАВИЛАМИ ПОЛЗ.
+
+    # Индефицируем согласие с политикой
+    if user_in_db(user_id):
+        user_has_agree_with_policy[user_id] = {'has_agree_with_policy': True}
+    # Индефицируем согласие с политикой
+
+    if callback.data == 'agree':
+        user_has_agree_with_policy[user_id] = {'has_agree_with_policy' : True} # ФЛАЖОК TRUE НА СОГЛАСИЕ С ПОЛ. КОНФ. И ПРАВИЛАМИ ПОЛЗ.
+        # функция,которая добавляет в БД : АЙДИ ПОЛЬЗОВАТЕЛЯ,
         await callback.message.edit_text('Меню', reply_markup=menu())
+
+
+
+    # Индефицируем согласие с политикой
+    flag_has_agree_policy = check_user_agree_privacy(user_has_agree_with_policy, user_id)
+
+    if not flag_has_agree_policy:
+        await callback.message.edit_text('''Пожалуйста, согласитесь с политикой кофиденциальностии правилами пользованиями ТГ-бота.''', reply_markup=polkonf_pravilapolz())
+    # Индефицируем согласие с политикой
+
+
     elif callback.data=='account':
-        #проверка на наличие аккаунта в БД у пользователя
+        # проверка на наличие аккаунта в БД у пользователя
         if not user_in_db(user_id):
             await callback.message.edit_text('У Вас ещё нет аккаунта', reply_markup=noaccount())
         else:
@@ -52,15 +93,31 @@ async def test_inline_k(callback:CallbackQuery):
         # бот собирает сообщение пользваотеля,после чего изменяет его пароль в бд
 
 
-@dp.message(F.text)  # ← НОВЫЙ обработчик
+@dp.message(F.text)
 async def handle_text_input(message: Message):
     user = message.from_user
     user_id = user.id
     text = message.text.strip()
 
-    if user_id not in user_temp_data:
-        return
+    # Индефицируем согласие с политикой
+    if user_in_db(user_id):
+        user_has_agree_with_policy[user_id] = {'has_agree_with_policy': True}
 
+
+    flag_has_agree_policy = check_user_agree_privacy(user_has_agree_with_policy, user_id)
+
+    if not flag_has_agree_policy:
+        await message.answer(
+            '''Пожалуйста, согласитесь с политикой кофиденциальностии правилами пользованиями ТГ-бота.''',
+            reply_markup=polkonf_pravilapolz())
+        return
+    # Индефицируем согласие с политикой
+
+
+
+    if not user_id in user_temp_data:
+        await message.answer('Меню', reply_markup=menu())
+        return
     action = user_temp_data[user_id]["action"]
 
     if action == "registration":
@@ -86,16 +143,17 @@ async def handle_text_input(message: Message):
         await bot.send_message(chat_id = user_id, text = 'Ваше сообщение успешно отправлено разработчикам!')
         del user_temp_data[user_id]
 
-    '''elif action == "change_username":
-        #     Обработка смены никнейма
-            success, result_msg = await update_username(user_id_tg_bot, text)
+    # elif action == "change_username":
+    #     #     Обработка смены никнейма
+    #         success, result_msg = await update_username(user_id_tg_bot, text)
+    #
+    #         if success:
+    #             await message.answer(f"✅ {result_msg}", reply_markup=menu())
+    #         else:
+    #             await message.answer(f"❌ {result_msg}")
+    #
+    #         del user_temp_data[user_id_tg_bot]
 
-            if success:
-                await message.answer(f"✅ {result_msg}", reply_markup=menu())
-            else:
-                await message.answer(f"❌ {result_msg}")
-
-            del user_temp_data[user_id_tg_bot]'''
     # elif action == "change_password":
     #     # Обработка смены пароля
     #     success, result_msg = await update_password(user_id_tg_bot, text)
@@ -106,7 +164,6 @@ async def handle_text_input(message: Message):
     #         await message.answer(f"❌ {result_msg}")
     #
     #     del user_temp_data[user_id_tg_bot]
-
 
 
 async def main():
