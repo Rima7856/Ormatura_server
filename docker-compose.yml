@@ -1,0 +1,11 @@
+services:
+  server:
+    build: ./server
+    volumes:
+      - ../DATABASE_MESSENGER:/DATABASE_MESSENGER
+
+  bot:
+    build: .
+    command: ["python", "auth/auth_bot/main.py"]
+    volumes:
+      - ../DATABASE_MESSENGER:/DATABASE_MESSENGER
