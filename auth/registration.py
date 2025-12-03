@@ -9,9 +9,9 @@ from .hashing_pass import pwd_context
 def register_user(db: SessionLocal, phone_number: str, username: str, password: str) -> tuple[bool, str, any]:
     try:
         # Проверяет уникальность Telegram ID
-        existing_tg_user = db.query(User).filter(User.phone_number == phone_number).first()
+        existing_phone_user = db.query(User).filter(User.phone_number == phone_number).first()
 
-        if existing_tg_user:
+        if existing_phone_user:
             return False, "Пользователь с таким Telegram ID уже существует", None
 
         # Проверяет уникальность username

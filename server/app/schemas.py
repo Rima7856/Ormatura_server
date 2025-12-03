@@ -14,7 +14,7 @@ class UserCreate(UserBase):
 
 class UserRegister(UserCreate):
     phone_number:  PhoneStr
-class UserTGSchema(BaseModel):
+class UserPhoneSchema(BaseModel):
     phone_number: PhoneStr
 
     class Config:
