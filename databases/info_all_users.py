@@ -14,10 +14,8 @@ def get_all_users():
 # Использование
 users = get_all_users()
 for user in users:
-
-
     print(f"ID: {user.id}")
-    print(f"Telegram ID: {user.user_id_tg_bot}")
+    print(f"Phone number: {user.phone_number[:2]+len(user.phone_number[2:])*'*'}")
     print(f"Username: {user.username}")
     print(f"Password Hash: {len(user.hashed_password)*'*'}")
     now_utc = user.created_at

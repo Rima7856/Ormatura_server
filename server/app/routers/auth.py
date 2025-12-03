@@ -36,7 +36,7 @@ def register(user: UserRegister,
         raise HTTPException(status_code=403, detail='Forbideden')
     success, message_text, user_data = register_user(
         db,
-        user.user_id_tg_bot,
+        user.phone_number,
         user.username,
         user.password
     )

@@ -1,7 +1,10 @@
 # app/schemas.py
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, constr
 
+PhoneStr = constr(
+    min_length=12,
+    max_length=12)
 
 class UserBase(BaseModel):
     username: str
@@ -10,12 +13,16 @@ class UserCreate(UserBase):
     password: str
 
 class UserRegister(UserCreate):
-    user_id_tg_bot: int
+    phone_number:  PhoneStr
+class UserTGSchema(BaseModel):
+    phone_number: PhoneStr
 
+    class Config:
+        orm_mode = True
 
 class UserResponse(UserBase):
     id: str
-    # user_id_tg_bot: int
+    # phone_number: PhoneStr
     username: str
     created_at: datetime
 

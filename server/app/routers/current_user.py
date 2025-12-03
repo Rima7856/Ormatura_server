@@ -11,7 +11,6 @@ def get_current_user(token: str, db: Session):
         if not username:
             return None
 
-        # Используем современный синтаксис SQLAlchemy 2.x
         stmt = select(models.User).where(models.User.username == username)
         user = db.scalar(stmt)
         return user

@@ -6,10 +6,10 @@ from .hashing_pass import pwd_context
 
 
 """Возвращает: (успех, сообщение, данные)"""
-def register_user(db: SessionLocal, user_id_tg_bot: int, username: str, password: str) -> tuple[bool, str, any]:
+def register_user(db: SessionLocal, phone_number: str, username: str, password: str) -> tuple[bool, str, any]:
     try:
         # Проверяет уникальность Telegram ID
-        existing_tg_user = db.query(User).filter(User.user_id_tg_bot == user_id_tg_bot).first()
+        existing_tg_user = db.query(User).filter(User.phone_number == phone_number).first()
 
         if existing_tg_user:
             return False, "Пользователь с таким Telegram ID уже существует", None
@@ -26,7 +26,7 @@ def register_user(db: SessionLocal, user_id_tg_bot: int, username: str, password
         # created_at = datetime.utcnow()
         # Создает пользователя
         db_user = User(
-            user_id_tg_bot=user_id_tg_bot,
+            phone_number=phone_number,
             username=username,
             hashed_password=hashed_password
         )

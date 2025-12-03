@@ -24,7 +24,7 @@ class User(Base):
     __tablename__ = "users"
 
     id = Column(String(36), primary_key=True, default=create_id_f)
-    user_id_tg_bot = Column(BigInteger, unique=True, nullable=False)
+    phone_number = Column(String(12), nullable=False)
     username = Column(String(50), unique=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
