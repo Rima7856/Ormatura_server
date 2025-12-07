@@ -1,16 +1,17 @@
-# app/routers/auth.py
+# app/routers/auth_server.py
 from fastapi import APIRouter, Depends, HTTPException, Header
 from sqlalchemy.orm import Session
 
 from jose import jwt
 from datetime import datetime, timedelta
 
-from ..schemas import UserRegister, UserResponse, UserCreate
+from server.app.schemas import UserRegister, UserResponse, UserCreate
 from databases.models import User
 from databases.dependencies import get_db
 from auth.hashing_pass import pwd_context
 from auth.registration import register_user
 from auth.config import SECRET_KEY_FOR_REGISTRATION, SECRET_KEY_FOR_TOKEN
+
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
@@ -25,7 +26,7 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
     return jwt.encode(to_encode, SECRET_KEY_FOR_TOKEN, algorithm=ALGORITHM)
 
 
-# app/routers/auth.py
+# app/routers/auth_server.py
 @router.post("/register", response_model=UserResponse)
 def register(user: UserRegister,
              db: Session = Depends(get_db),

@@ -3,7 +3,7 @@ from sqlalchemy import Column, String, ForeignKey, DateTime, Text, BigInteger
 from sqlalchemy.orm import relationship
 from datetime import datetime
 from databases.database import Base
-from .create_id import create_id_f
+from databases.create_id import create_id_f
 
 
 class Message(Base):

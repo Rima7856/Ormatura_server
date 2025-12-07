@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 # from jose import jwt, JWTError
-from .. import schemas
+from server.app import schemas
 from databases.dependencies import get_db
 from server.app.routers.current_user import get_current_user
 from sqlalchemy import or_

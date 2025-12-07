@@ -1,4 +1,4 @@
-from ..routers.auth import SECRET_KEY_FOR_TOKEN, ALGORITHM
+from server.app.routers.auth_server import SECRET_KEY_FOR_TOKEN, ALGORITHM
 from sqlalchemy.orm import Session
 from databases import models
 from jose import jwt, JWTError
