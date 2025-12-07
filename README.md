@@ -98,7 +98,7 @@ Projet-messenjer/
 
 | Компонент | Технологии                              | Назначение                         |
 |-----------|-----------------------------------------|------------------------------------|
-| **📱 Client** | Kotlin, Android SDK,Aiogram, Python   | Мобильное приложение, Telegram-авторизация |
+| **📱 Client** | Kotlin, Android SDK, Aiogram, Python    | Мобильное приложение, Telegram-авторизация |
 | **🖥️ Server** | FastAPI                                 | Backend API                        |
 | **🗄️ Database** | SQLalchemy: SQLlite(начало), PostgreSQL | Хранение данных                    |
 
