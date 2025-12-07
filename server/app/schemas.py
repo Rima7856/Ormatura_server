@@ -1,10 +1,12 @@
 # app/schemas.py
 from datetime import datetime
-from pydantic import BaseModel, constr
+from pydantic import BaseModel, Field, constr
+from typing import Annotated
 
-PhoneStr = constr(
-    min_length=12,
-    max_length=12)
+PhoneStr = Annotated[
+    str,
+    Field(pattern=r"^\+\d{10,15}$", min_length=11, max_length=16)
+]
 
 class UserBase(BaseModel):
     username: str
@@ -13,8 +15,9 @@ class UserCreate(UserBase):
     password: str
 
 class UserRegister(UserCreate):
-    phone_number:  PhoneStr
-class UserPhoneSchema(BaseModel):
+    phone_number: PhoneStr
+
+class UserPhoneResponse(BaseModel):
     phone_number: PhoneStr
 
     class Config:
@@ -54,3 +57,11 @@ class MessageResponse(MessageBase):
 class InterlocutorResponse(BaseModel):
     id: str
     username: str
+
+
+class UserInDBbyPhone(BaseModel):
+    user_in_db: bool
+
+    class Config:
+        orm_mode = True
+
