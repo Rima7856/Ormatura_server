@@ -1,7 +1,9 @@
-# 🚀 Ormatura - Современный мессенджер
+<div align="center">
 
+# 💬  Вас приветствет сервер Ormatura. Современный мессенджер для россиян
+</div>
 
-## 🛠️ Разработка и 🚀 быстрый старт
+## 🛠️ Разработка и быстрый старт
 
 ```bash
 # Создание окружения
@@ -14,16 +16,8 @@ venv\Scripts\activate
 cd server 
 pip install -r requirements.txt
 
-# Зависимости бота (из домашней директории cd .. после того шага)
-
-cd auth/auth_bot 
-pip install -r requirements.txt
-
-# Запуск сервера (из домашней директории cd .. (x2) после того шага)
+# Запуск сервера (из домашней директории cd .. после того шага)
 python -m uvicorn server.app.main:app --reload
-
-# Запуск бота  (можно запустить в другом окне терминала) (из домашней директории cd .. после того шага)
-python -m auth.auth_bot.main
 
 # Для отлючения сервера и бота надо Ctrl+C
 ^C
@@ -39,10 +33,7 @@ taskkill /PID {здесь номер второго столбца перед Co
  
 taskkill /F /IM python.exe
 # Все сессии в терминале
-
-
 ```
-Ошибки от пользователей: databases/questions_from_id_user
 
 ## 📁 Структура проекта
 
@@ -105,12 +96,11 @@ Projet-messenjer/
 
 ## 📊 Компоненты системы
 
-| Компонент | Технологии                              | Назначение |
-|-----------|-----------------------------------------|------------|
-| **📱 Client** | Kotlin, Android SDK                     | Мобильное приложение |
-| **🖥️ Server** | FastAPI                                 | Backend API |
-| **🤖 Auth Bot** | Aiogram, Python                         | Telegram-авторизация |
-| **🗄️ Database** | SQLalchemy: SQLlite(начало), PostgreSQL | Хранение данных |
+| Компонент | Технологии                              | Назначение                         |
+|-----------|-----------------------------------------|------------------------------------|
+| **📱 Client** | Kotlin, Android SDK,Aiogram, Python   | Мобильное приложение, Telegram-авторизация |
+| **🖥️ Server** | FastAPI                                 | Backend API                        |
+| **🗄️ Database** | SQLalchemy: SQLlite(начало), PostgreSQL | Хранение данных                    |
 
 ---
 
