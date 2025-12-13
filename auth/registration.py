@@ -13,7 +13,7 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
         existing_phone_user = db.query(User).filter(User.phone_number == phone_number).first()
 
         if existing_phone_user:
-            return False, "Пользователь с таким Telegram ID уже существует", None
+            return False, "Пользователь с таким телефоном уже существует", None
 
         # Проверяет уникальность username
         existing_username = db.query(User).filter(User.username == username).first()

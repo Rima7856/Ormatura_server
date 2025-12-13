@@ -10,7 +10,7 @@ from databases.models import User
 from databases.dependencies import get_db
 from auth.hashing_pass import pwd_context
 from auth.registration import register_user
-from auth.config import SECRET_KEY_FOR_REGISTRATION, SECRET_KEY_FOR_TOKEN
+from auth.config import SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN
 
 
 ALGORITHM = "HS256"
@@ -33,7 +33,7 @@ def register(user: UserRegister,
              secret_key: str = Header(None, alias="X-Secret-Key")
              ):
 
-    if SECRET_KEY_FOR_REGISTRATION != secret_key:
+    if SECRET_KEY_FOR_TG_BOT != secret_key:
         raise HTTPException(status_code=403, detail='Forbideden')
     success, message_text, user_data = register_user(
         db,

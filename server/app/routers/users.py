@@ -2,22 +2,22 @@
 from alembic.util import status
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
-from server.app.schemas import UserResponse, PhoneStr, UserPhoneResponse, UserInDBbyPhone
+from server.app.schemas import UserListResponse, PhoneStr, UserPhoneResponse, UserInDBbyPhone
 from databases import models
 from databases.dependencies import get_db
-from auth.config import SECRET_KEY_FOR_REGISTRATION
+from auth.config import SECRET_KEY_FOR_TG_BOT
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
-@router.get("/", response_model=list[UserResponse])
+@router.get("/", response_model=UserListResponse)
 def get_users(db: Session = Depends(get_db)):
-    return db.query(models.User).all()
+    return {'data': db.query(models.User).all()}
 
 
 # @router.get('/indefications', response_model=list[UserPhoneResponse])
 # def get_indefications(db: Session = Depends(get_db),
 #     secret_key: str = Header(None, alias="X-Secret-Key")):
-#     if SECRET_KEY_FOR_REGISTRATION != secret_key:
+#     if SECRET_KEY_FOR_TG_BOT != secret_key:
 #         raise HTTPException(status_code=403, detail='Forbideden')
 #     return db.query(models.User.phone_number).all()
 
@@ -26,7 +26,7 @@ def user_in_db(db: Session = Depends(get_db),
              phone_number_user: str = Header(None, alias="X-Phone-Number"),
              secret_key: str = Header(None, alias="X-Secret-Key")
              ):
-    if SECRET_KEY_FOR_REGISTRATION != secret_key:
+    if SECRET_KEY_FOR_TG_BOT != secret_key:
         raise HTTPException(status_code=403, detail='Forbideden')
     if not PhoneStr(phone_number_user):
         raise HTTPException(
