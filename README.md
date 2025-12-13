@@ -106,6 +106,11 @@ Projet-messenjer/
 
 <div align="center">
 
-**Разработано [Rima7856](https://github.com/Rima7856), [Mathew](https://github.com/matvejg23854-afk)** 👩‍💻
+
+Ошибки от пользователей: DATABASE_MESSENGER/questions_from_id_user
+
+
+
+**Разработано [Ogle](https://github.com/Rima7856), [Mathew](https://github.com/matvejg23854-afk)** 👩‍💻
 
 </div>
