@@ -4,7 +4,6 @@ __pycache__/
 *.pyo
 .env
 .venv/
-.venv/
 
 # Database
 *.db
@@ -15,7 +14,7 @@ DATABASE_MESSENGER
 .vscode/
 .idea/
 *.iml
-/databases/questions_from_id_user
+
 # OS
 .DS_Store
 Thumbs.db

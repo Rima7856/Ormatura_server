@@ -1,11 +1,26 @@
-services:
-  server:
-    build: ./server
-    volumes:
-      - ../DATABASE_MESSENGER:/DATABASE_MESSENGER
+version: "3.9"
 
-  bot:
+services:
+  web:
     build: .
-    command: ["python", "auth/auth_bot/main.py"]
+    container_name: ormatura_server
     volumes:
-      - ../DATABASE_MESSENGER:/DATABASE_MESSENGER
+      - ./server/app/DATABASE_MESSENGER:/app/DATABASE_MESSENGER
+    expose:
+      - "8000"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  nginx:
+    image: nginx:latest
+    container_name: ormatura_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - web
+    restart: unless-stopped

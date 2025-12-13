@@ -1,5 +1,7 @@
 # app/main.py
 from fastapi import FastAPI
+from starlette.middleware.cors import CORSMiddleware
+
 from databases.create_tables import create_tables
 from server.app.routers import users, auth_server, chats, identified_router, support
 from server.app.routers.messages import messages
@@ -15,6 +17,19 @@ app.include_router(users.router)
 app.include_router(messages.router)
 app.include_router(chats.router)
 app.include_router(support.router)
+
+
+origins = [
+    "https://ormatura.ru"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # if __name__ == "__main__":
 #     import uvicorn

@@ -33,6 +33,23 @@ taskkill /PID {здесь номер второго столбца перед Co
  
 taskkill /F /IM python.exe
 # Все сессии в терминале
+
+
+# Запуск контейнера на Windows (где -v - надо прописать путь к БД)
+docker run -d --name ormatura_server_container -p 8000:8000 -v C:\My_Apps\Project_messenger\Ormatura_server\DATABASE_MESSENGER:/app/DATABASE_MESSENGER --restart unless-stopped ormatura_server_image
+
+# Запуск контейнера на Linux 
+docker run -d \
+  --name ormatura_server_container \
+  -p 8000:8000 \
+  -v /srv/ormatura_server/DATABASE_MESSENGER:/app/DATABASE_MESSENGER \
+  --restart unless-stopped \
+  ormatura_server_image
+
+# Остановка, потом удаление контейнера
+docker stop ormatura_server_container
+docker rm ormatura_server_container
+
 ```
 
 ## 📁 Структура проекта
