@@ -20,7 +20,8 @@ app.include_router(support.router)
 
 
 origins = [
-    "https://ormatura.ru"
+    "https://ormatura.ru",
+    "http://127.0.0.1:8000",
 ]
 
 app.add_middleware(
