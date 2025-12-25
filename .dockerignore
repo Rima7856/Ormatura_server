@@ -1,24 +1,15 @@
-# Python
 __pycache__/
 *.pyc
 *.pyo
 .env
 .venv/
-
-# Database
 *.db
 *.sqlite3
 DATABASE_MESSENGER
-
-# IDE
 .vscode/
 .idea/
 *.iml
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Git
 .git/
 .gitignore
