@@ -13,3 +13,4 @@ DATABASE_MESSENGER
 Thumbs.db
 .git/
 .gitignore
+*.log

@@ -11,3 +11,4 @@ DATABASE_MESSENGER
 *.iml
 .DS_Store
 Thumbs.db
+*.log
