@@ -3,52 +3,37 @@
 # 💬  Вас приветствет сервер Ormatura. Современный мессенджер для россиян
 </div>
 
-## 🛠️ Разработка и быстрый старт
+## 🛠️ Разработка и быстрый старт (локально!!!)
 
 ```bash
-# Создание окружения
-python -m venv venv
-
-# Активация окружения
-venv\Scripts\activate  
-
-# Зависимости сервера
-cd server 
-pip install -r requirements.txt
-
-# Запуск сервера (из домашней директории cd .. после того шага)
-python -m uvicorn server.app.main:app --reload
-
-# Для отлючения сервера и бота надо Ctrl+C
-^C
-
-# Если терминал завис,то в другом окне терминала пишем
-tasklist | findstr python 
-# п.1
-
-taskkill /PID {здесь номер второго столбца перед Console} /F
-# Пример  taskkill /PID 27252 /F
-# п.2
-# Проверить, закончились процессы (п.1), если нет - п.2
+# Создание образа
+docker build -t ormatura_server_image .
  
-taskkill /F /IM python.exe
-# Все сессии в терминале
-
-
 # Запуск контейнера на Windows (где -v - надо прописать путь к БД)
-docker run -d --name ormatura_server_container -p 8000:8000 -v C:\My_Apps\Project_messenger\Ormatura_server\DATABASE_MESSENGER:/app/DATABASE_MESSENGER --restart unless-stopped ormatura_server_image
+docker run -d `
+  --name ormatura_server_container `
+  -p 8000:8000 `
+  -v "${PWD}\DATABASE_MESSENGER:/app/DATABASE_MESSENGER" `
+  --restart unless-stopped `
+  ormatura_server_image
 
 # Запуск контейнера на Linux 
 docker run -d \
   --name ormatura_server_container \
   -p 8000:8000 \
-  -v /srv/ormatura_server/DATABASE_MESSENGER:/app/DATABASE_MESSENGER \
+  -v "$PWD/DATABASE_MESSENGER:/app/DATABASE_MESSENGER" \
   --restart unless-stopped \
   ormatura_server_image
+  
+GET http://0.0.0.0:8000/ # тут запуситься FastAPI
 
-# Остановка, потом удаление контейнера
-docker stop ormatura_server_container
+# Остановка контейнера
+docker stop ormatura_server_container 
+# Перезапукс контейнера
+docker start ormatura_server_container
+# Удаление контейнера
 docker rm ormatura_server_container
+
 
 ```
 

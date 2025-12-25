@@ -1,4 +1,4 @@
-# python add_dep.py {name_framework}
+# python working_with_requirements.py {name_framework}
 
 import sys
 import subprocess
@@ -55,7 +55,7 @@ def add_to_requirements(pkg: str, description: str):
 
 def main():
     if len(sys.argv) != 2:
-        print("Использование: python add_dep.py <package>[==version]")
+        print("Использование: python working_with_requirements.py <package>[==version]")
         sys.exit(1)
 
     pkg = sys.argv[1]

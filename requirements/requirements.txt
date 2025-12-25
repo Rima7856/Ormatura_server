@@ -17,8 +17,11 @@ python-multipart==0.0.6  # нужно для загрузки форм/файл�
 pydantic==2.4.2
 pydantic-settings==2.1.0
 
+requests==2.32.5
 # --- Утилиты и отладка (опционально, но удобно) ---
 alembic==1.12.1   # миграции БД
 # httpx==0.26.0     # для тестов и внешних запросов
 # tzdata            # для работы с часовыми поясами
 # aiogram  # Modern and fully asynchronous framework for Telegram Bot API
+
+colorama  # Cross-platform colored terminal text.

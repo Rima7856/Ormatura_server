@@ -8,8 +8,7 @@ python -m venv venv
 venv\Scripts\activate  
 
 # Зависимости сервера
-cd server 
-pip install -r requirements.txt
+pip install -r requirements/requirements.txt
 
 # Запуск сервера (из домашней директории cd .. после того шага)
 python -m uvicorn server.app.main:app --reload
