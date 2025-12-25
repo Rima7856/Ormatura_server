@@ -10,9 +10,11 @@ from src.databases.models import User
 from src.databases.dependencies import get_db
 from src.auth.hashing_pass import pwd_context
 from src.auth.registration import register_user
-from src.settings import get_keys
+from src.settings import get_config
 
-SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN= get_keys(True, True)
+data = get_config(True, True)
+
+SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = data.get('tg_bot'), data.get('tg_token')
 
 
 ALGORITHM = "HS256"

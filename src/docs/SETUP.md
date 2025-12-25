@@ -8,16 +8,17 @@ python -m venv venv
 venv\Scripts\activate  
 
 # Зависимости сервера
-pip install -r requirements/requirements.txt
+pip install -r src/requirements/requirements.txt
 
 # Запуск сервера (из домашней директории cd .. после того шага)
-python -m uvicorn server.app.main:app --reload
+python -m uvicorn src.server.app.main:app --reload
 
 # Для отлючения сервера и бота надо Ctrl+C
 ^C
 
 # Если терминал завис,то в другом окне терминала пишем
-tasklist | findstr python 
+tasklist | findstr python # Windows
+ps aux | grep python # Linux
 # п.1
 
 taskkill /PID {здесь номер второго столбца перед Console} /F
@@ -25,6 +26,7 @@ taskkill /PID {здесь номер второго столбца перед Co
 # п.2
 # Проверить, закончились процессы (п.1), если нет - п.2
  
-taskkill /F /IM python.exe
+taskkill /F /IM python.exe # Windows
+pkill python # Linux (x2) !!!
 # Все сессии в терминале
 ```

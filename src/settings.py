@@ -1,24 +1,25 @@
 import os
 from dotenv import load_dotenv
-def get_keys(flag_secret_key_for_tg_bot:bool = False, flag_secret_key_for_token:bool = False):
+
+def get_config(get_tg: bool = False, get_token: bool = False):
     load_dotenv()
-    all_keys = []
+    config = {}
 
-    if flag_secret_key_for_tg_bot:
-        secret_key_for_tg_bot = os.getenv('SECRET_KEY_FOR_TG_BOT')
-        if secret_key_for_tg_bot is None:
-            raise RuntimeError(
-                "Ошибка: Переменная SECRET_KEY_FOR_TG_BOT не установлена! "
-                "Проверьте наличие файла .env или системных переменных окружения."
-            )
-        all_keys.append(secret_key_for_tg_bot)
-    if flag_secret_key_for_token:
-        secret_key_for_token = os.getenv('SECRET_KEY_FOR_TOKEN')
-        if secret_key_for_token is None:
-            raise RuntimeError(
-                "Ошибка: Переменная SECRET_KEY_FOR_TOKEN не установлена! "
-                "Проверьте наличие файла .env или системных переменных окружения."
-            )
-        all_keys.append(secret_key_for_token)
+    if get_tg:
+        val = os.getenv('SECRET_KEY_FOR_TG_BOT')
+        if not val:
+            raise ValueError("SECRET_KEY_FOR_TG_BOT is missing")
+        config['tg_bot'] = val
 
-    return all_keys
+    if get_token:
+        val = os.getenv('SECRET_KEY_FOR_TOKEN')
+        if not val:
+            raise ValueError("SECRET_KEY_FOR_TOKEN is missing")
+        config['token'] = val
+
+    return config
+
+# Использование:
+data = get_config(True,True)
+# Даже если мы запросили только один ключ, мы обращаемся к нему по имени
+print(data.get('tg_bot'), data.get('token'))

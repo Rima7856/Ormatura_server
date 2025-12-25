@@ -5,9 +5,11 @@ from sqlalchemy.orm import Session
 from src.server.app.schemas import UserListResponse, PhoneStr, UserInDBbyPhone
 from src.databases import models
 from src.databases.dependencies import get_db
-from src.settings import get_keys
+from src.settings import get_config
 
-SECRET_KEY_FOR_TG_BOT, = get_keys(True, False)
+data = get_config(True)
+
+SECRET_KEY_FOR_TG_BOT=data.get('tg_bot')
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
