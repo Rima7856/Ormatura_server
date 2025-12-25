@@ -2,10 +2,12 @@
 from alembic.util import status
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
-from server.app.schemas import UserListResponse, PhoneStr, UserPhoneResponse, UserInDBbyPhone
-from databases import models
-from databases.dependencies import get_db
-from auth.config import SECRET_KEY_FOR_TG_BOT
+from src.server.app.schemas import UserListResponse, PhoneStr, UserInDBbyPhone
+from src.databases import models
+from src.databases.dependencies import get_db
+from src.settings import get_keys
+
+SECRET_KEY_FOR_TG_BOT, = get_keys(True, False)
 
 router = APIRouter(prefix="/users", tags=["Users"])
 

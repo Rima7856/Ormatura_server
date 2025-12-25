@@ -1,5 +1,5 @@
-from databases.database import SessionLocal
-from databases.models import User
+from src.databases.database import SessionLocal
+from src.databases.models import User
 from zoneinfo import ZoneInfo
 
 def get_all_users():

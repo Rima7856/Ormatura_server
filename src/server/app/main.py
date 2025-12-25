@@ -2,9 +2,9 @@
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
-from databases.create_tables import create_tables
-from server.app.routers import users, auth_server, chats, identified_router, support
-from server.app.routers.messages import messages
+from src.databases.create_tables import create_tables
+from src.server.app.routers import identified_router, auth_server, users, chats, support
+from src.server.app.routers.messages import messages
 
 create_tables()
 

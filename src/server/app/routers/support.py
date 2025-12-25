@@ -1,8 +1,9 @@
-from server.app.schemas import Support
+from src.server.app.schemas import Support
 from fastapi import APIRouter, HTTPException, Header
 from datetime import datetime
-from auth.config import SECRET_KEY_FOR_TG_BOT
+from src.settings import get_keys
 
+SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN= get_keys(True, True)
 
 router = APIRouter(prefix="/support", tags=["Support"])
 

@@ -2,14 +2,14 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from server.app import schemas
-from databases import models
-from databases.dependencies import get_db
+from src.server.app import schemas
+from src.databases import models
+from src.databases.dependencies import get_db
 
-from server.app.routers.current_user import get_current_user
+from src.server.app.routers.current_user import get_current_user
 
-from server.app.routers.messages.my_messages import get_my_messages
-from server.app.routers.messages.conversatinon import get_conversation
+from src.server.app.routers.messages.my_messages import get_my_messages
+from src.server.app.routers.messages.conversatinon import get_conversation
 
 router = APIRouter(prefix="/messages", tags=["Messages"])
 

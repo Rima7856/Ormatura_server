@@ -3,11 +3,11 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 # from jose import jwt, JWTError
-from server.app import schemas
-from databases.dependencies import get_db
-from server.app.routers.current_user import get_current_user
+from src.server.app import schemas
+from src.databases.dependencies import get_db
+from src.server.app.routers.current_user import get_current_user
 from sqlalchemy import or_
-from databases.models import Message, User
+from src.databases.models import Message, User
 
 router = APIRouter(prefix="/chats", tags=["Chats"])
 

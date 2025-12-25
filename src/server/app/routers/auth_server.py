@@ -5,12 +5,14 @@ from sqlalchemy.orm import Session
 from jose import jwt
 from datetime import datetime, timedelta
 
-from server.app.schemas import UserRegister, UserResponse, UserCreate
-from databases.models import User
-from databases.dependencies import get_db
-from auth.hashing_pass import pwd_context
-from auth.registration import register_user
-from auth.config import SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN
+from src.server.app.schemas import UserRegister, UserResponse, UserCreate
+from src.databases.models import User
+from src.databases.dependencies import get_db
+from src.auth.hashing_pass import pwd_context
+from src.auth.registration import register_user
+from src.settings import get_keys
+
+SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN= get_keys(True, True)
 
 
 ALGORITHM = "HS256"

@@ -1,6 +1,6 @@
-from databases.database import SessionLocal
-from databases.models import User
-from auth.hashing_pass import pwd_context
+from src.databases.database import SessionLocal
+from src.databases.models import User
+from src.auth.hashing_pass import pwd_context
 
 # from datetime import datetime
 # from databases.create_id import create_id_f
