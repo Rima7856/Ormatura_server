@@ -1,7 +1,5 @@
 # app/routers/chats
 import logging
-logger = logging.getLogger("ormatura")
-logger.info(f'Router starting')
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -12,11 +10,16 @@ from src.server.app.routers.current_user import get_current_user
 from sqlalchemy import or_
 from src.databases.models import Message, User
 
+
+logger = logging.getLogger("ormatura")
+logger.info('Router starting')
 router = APIRouter(prefix="/chats", tags=["Chats"])
+
 
 def get_username_by_id(db, user_id: str):
     user = db.query(User).filter(User.id == user_id).first()
     return user.username if user else None
+
 
 def get_user_dialogs(db, user_id):
     dialogs = (
@@ -24,7 +27,7 @@ def get_user_dialogs(db, user_id):
         .filter(
             or_(Message.sender_id == user_id,
                 Message.receiver_id == user_id)
-        ) # фильрация всех пользователей(с которыми он общался) по времени последнего использования
+        )  # фильрация всех пользователей(с которыми он общался) по времени последнего использования
         .order_by(Message.timestamp.desc())
         .all()
     )
@@ -42,6 +45,7 @@ def get_user_dialogs(db, user_id):
         interlocutors[partner_id] = get_username_by_id(db, partner_id) or "Unknown"
 
     return interlocutors
+
 
 @router.get("/", response_model=list[schemas.InterlocutorResponse])
 def chats_endpoint(token: str, db: Session = Depends(get_db)):

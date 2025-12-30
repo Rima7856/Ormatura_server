@@ -1,26 +1,36 @@
+# Python compiled files
 __pycache__/
 *.pyc
 *.pyo
-*.elc
+*.pyd
+# Editor files
 *.swp
 *.swo
-*.xls
-*.pid
-*.aux
-*.pdf
+*.elc
 *.orig
 *.vim
+# OS / system files
+*.pid
 *.lock
 *.mnt
+# Documents / misc
+*.xls
+*.aux
+*.pdf
+# Databases
 *.sql
-*.dev
 *.db
 *.sqlite3
+DATABASE_MESSENGER/
+# Environment
 .env
-*.iml
-*.log
 .venv/
-DATABASE_MESSENGER
+# IDE / Editor
 .vscode/
 .idea/
-logs
+*.iml
+# Logs
+*.log
+logs/
+# Development files
+*.dev

@@ -1,15 +1,15 @@
 import logging
-logger = logging.getLogger("ormatura")
-
 from src.databases.database import SessionLocal
 from src.databases.models import User
 from src.auth.hashing_pass import pwd_context
-
 # from datetime import datetime
 # from databases.create_id import create_id_f
 
+logger = logging.getLogger("ormatura")
 
 """Возвращает: (успех, сообщение, данные)"""
+
+
 def register_user(db: SessionLocal, phone_number: str, username: str, password: str) -> tuple[bool, str, any]:
     try:
         # Проверяет уникальность Telegram ID
@@ -50,4 +50,3 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
         return False, f"Внутренняя ошибка сервера: {str(e)}", None
     # finally:
     #     db.close()
-

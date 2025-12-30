@@ -1,8 +1,11 @@
 import logging
-logger = logging.getLogger("ormatura")
 
 import os
 from dotenv import load_dotenv
+
+
+logger = logging.getLogger("ormatura")
+
 
 def get_config(get_tg: bool = False, get_token: bool = False):
     load_dotenv()

@@ -1,10 +1,11 @@
-from fastapi import  Depends, HTTPException
+from fastapi import Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from src.server.app.routers.current_user import get_current_user
 from src.databases import models
 from src.databases.dependencies import get_db
 from sqlalchemy import or_, select
+
 
 def get_my_messages(
         token: str,

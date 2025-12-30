@@ -24,5 +24,6 @@ alembic==1.12.1   # миграции БД
 # tzdata            # для работы с часовыми поясами
 # aiogram  # Modern and fully asynchronous framework for Telegram Bot API
 
-colorama  # Cross-platform colored terminal text.
 python-dotenv==1.2.1  # Read key-value pairs from a .env file and set them as environment variables
+
+flake8==7.3.0  # the modular source code checker: pep8 pyflakes and co

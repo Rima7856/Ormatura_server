@@ -1,8 +1,5 @@
 # app/routers/messages.py
 import logging
-logger = logging.getLogger("ormatura")
-
-logger.info(f'Router starting')
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -18,7 +15,8 @@ from src.server.app.routers.messages.conversatinon import get_conversation
 
 router = APIRouter(prefix="/messages", tags=["Messages"])
 
-
+logger = logging.getLogger("ormatura")
+logger.info('Router starting')
 
 
 @router.post("/", response_model=schemas.MessageResponse)
@@ -56,8 +54,7 @@ def conversation_endpoint(
     return get_conversation(other_user_id, token, db)
 
 
-
 @router.get("/my", response_model=list[schemas.MessageResponse])
-async def my_messages_endpoint( token: str,
-        db: Session = Depends(get_db)):
+async def my_messages_endpoint(token: str,
+                               db: Session = Depends(get_db)):
     return get_my_messages(token, db)

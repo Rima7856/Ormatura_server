@@ -1,57 +1,56 @@
 ## 📁 Структура проекта
 
-**ИЗМЕНИТЬ СТРУКТУРУ!!!**
-
 ```text
-Projet-messenjer/
-├── 📱 client/                      # Android приложение (Kotlin)
-│   └── ...                         # Исходный код клиента
+Ormatura_server/
+├── 🗄️ DATABASE_MESSENGER/          # База данных SQLite
+│   └── messenger.db                # Файл базы данных
 │
-├── 🖥️ server/                      # FastAPI сервер (Python)
-│   ├── app/                        # Основное приложение
-│   │   ├── __init__.py
-│   │   ├── main.py                 # Главный файл FastAPI
-│   │   ├── database.py             # Работа с БД
-│   │   ├── models.py               # Модели данных
-│   │   ├── schemas.py              # Pydantic схемы
-│   │   ├── dependencies.py         # Зависимости приложения
-│   │   └── routers/                # Маршруты API
-│   │       ├── __init__.py
-│   │       ├── auth.py             # Аутентификация
-│   │       ├── users.py            # Пользователи
-│   │       └── messages.py         # Сообщения
-│   ├── requirements.txt            # Зависимости Python
-│   └── Dockerfile                  # Контейнеризация
-│
-├── 🤖 auth_bot/                    # Telegram бот авторизации
-│   ├── handlers/                   # Обработчики сообщений
-│   │   ├── __init__.py
-│   │   ├── start.py                # /start команда
-│   │   ├── registration.py         # Регистрация
-│   │   └── account.py              # Управление аккаунтом
-│   ├── __init__.py
-│   ├── main.py                     # Главный файл бота
-│   ├── keyboards.py                # Инлайн-клавиатуры
-│   ├── database.py                 # Работа с БД
-│   ├── config.py                   # Конфигурация
-│   └── requirements.txt            # Зависимости бота
-│
-├── 🗄️ database/                   # База данных
-│   ├── migrations/                 # Миграции БД
-│   │   ├── 001_init_tables.sql
-│   │   └── 002_add_telegram_auth.sql
-│   └── init.sql                    # Инициализация БД
-│
-├── 📚 docs/                       # Документация
-│   ├── API.md                     # API документация
-│   ├── BOT.md                     # Документация бота
-│   └── SETUP.md                   # Руководство установки
-│
-├── ⚙️ .github/                    # GitHub Actions
-│   └── workflows/
-│       ├── ci-cd.yml              # CI/CD пайплайн
-│       └── tests.yml              # Автотесты
-│
-├── 🙈 .gitignore                  # Git ignore правила
-├── 🐳 docker-compose.yml          # Docker Compose
-└── 📖 README.md                   # Этот файл
+├── 🐳 Dockerfile                   # Контейнеризация сервера
+├── 📖 README.md                     # Основная документация проекта
+└── 📂 src/                         # Исходный код проекта
+    ├── 🔐 auth/                    # Аутентификация
+    │   ├── hashing_pass.py         # Хэширование паролей
+    │   └── registration.py         # Регистрация пользователей
+    │
+    ├── ⚙️ core/                     # Основные сервисы и утилиты
+    │   ├── logger.py               # Настройка логирования
+    │   └── logs/                   # Логи приложения
+    │       ├── all.log             # Все логи
+    │       └── errors.log          # Только ошибки
+    │
+    ├── 🗄️ databases/               # Работа с базой данных
+    │   ├── create_id.py            # Генерация идентификаторов
+    │   ├── create_tables.py        # Создание таблиц
+    │   ├── database.py             # Соединение с БД
+    │   ├── dependencies.py         # Зависимости базы данных
+    │   ├── info_all_users.py       # Получение данных всех пользователей
+    │   └── models.py               # ORM-модели
+    │
+    ├── 📚 docs/                     # Документация
+    │   ├── API.md                   # API документация
+    │   ├── BOT.md                   # Документация по боту
+    │   ├── SETUP.md                 # Руководство установки
+    │   └── STRUCTURE.md             # Этот файл
+    │
+    ├── 📜 requirements/            # Зависимости проекта
+    │   ├── requirements.txt        # Основные зависимости
+    │   ├── requirements.dev.txt    # Dev-зависимости
+    │   └── working_with_requirements.py # Скрипт для работы с requirements
+    │
+    ├── 🖥️ server/                  # FastAPI сервер
+    │   └── app/
+    │       ├── main.py             # Главный файл FastAPI
+    │       ├── schemas.py          # Pydantic схемы
+    │       └── routers/           # Маршруты API
+    │           ├── auth_server.py  # Аутентификация
+    │           ├── chats.py        # Чаты
+    │           ├── current_user.py # Текущий пользователь
+    │           ├── identified_router.py # Идентификация маршрутов
+    │           ├── messages/       # Работа с сообщениями
+    │           │   ├── conversatinon.py
+    │           │   ├── messages.py
+    │           │   └── my_messages.py
+    │           ├── support.py      # Поддержка
+    │           └── users.py        # Пользователи
+    │
+    └── settings.py                # Настройки проекта

@@ -5,6 +5,7 @@ import logging
 
 logger = logging.getLogger("ormatura")
 
+
 def get_all_users():
     """Получить всех пользователей"""
     db = SessionLocal()
@@ -17,6 +18,7 @@ def get_all_users():
         raise
     finally:
         db.close()
+
 
 # Использование
 users = get_all_users()

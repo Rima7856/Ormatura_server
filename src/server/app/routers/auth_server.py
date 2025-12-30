@@ -1,8 +1,5 @@
 # app/routers/auth_server.py
 import logging
-logger = logging.getLogger("ormatura")
-
-logger.info(f'Router starting')
 
 from fastapi import APIRouter, Depends, HTTPException, Header
 from sqlalchemy.orm import Session
@@ -17,6 +14,9 @@ from src.auth.hashing_pass import pwd_context
 from src.auth.registration import register_user
 from src.settings import get_config
 
+logger = logging.getLogger("ormatura")
+logger.info('Router starting')
+
 data = get_config(True, True)
 
 SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = data.get('tg_bot'), data.get('tg_token')
@@ -27,6 +27,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
+
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None):
     to_encode = data.copy()

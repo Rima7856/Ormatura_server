@@ -1,10 +1,6 @@
 # app/routers/users.py
 import logging
-logger = logging.getLogger("ormatura")
 
-logger.info('Router starting')
-
-from alembic.util import status
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
 from src.server.app.schemas import UserListResponse, PhoneStr, UserInDBbyPhone
@@ -12,11 +8,16 @@ from src.databases import models
 from src.databases.dependencies import get_db
 from src.settings import get_config
 
+
+logger = logging.getLogger("ormatura")
+logger.info('Router starting')
+
 data = get_config(True)
 
-SECRET_KEY_FOR_TG_BOT=data.get('tg_bot')
+SECRET_KEY_FOR_TG_BOT = data.get('tg_bot')
 
 router = APIRouter(prefix="/users", tags=["Users"])
+
 
 @router.get("/", response_model=UserListResponse)
 def get_users(db: Session = Depends(get_db)):
@@ -32,9 +33,9 @@ def get_users(db: Session = Depends(get_db)):
 
 @router.get('/user_in_db', response_model=UserInDBbyPhone)
 def user_in_db(db: Session = Depends(get_db),
-             phone_number_user: str = Header(None, alias="X-Phone-Number"),
-             secret_key: str = Header(None, alias="X-Secret-Key")
-             ):
+               phone_number_user: str = Header(None, alias="X-Phone-Number"),
+               secret_key: str = Header(None, alias="X-Secret-Key")
+               ):
     if SECRET_KEY_FOR_TG_BOT != secret_key:
         raise HTTPException(status_code=403, detail='Forbideden')
     if not PhoneStr(phone_number_user):

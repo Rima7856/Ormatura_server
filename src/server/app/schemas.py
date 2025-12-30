@@ -1,6 +1,6 @@
 # app/schemas.py
 from datetime import datetime
-from pydantic import BaseModel, Field # , constr
+from pydantic import BaseModel, Field  # , constr
 from typing import Annotated, List
 
 PhoneStr = Annotated[
@@ -8,20 +8,25 @@ PhoneStr = Annotated[
     Field(pattern=r"^\+\d{10,15}$", min_length=11, max_length=16)
 ]
 
+
 class UserBase(BaseModel):
     username: str
+
 
 class UserCreate(UserBase):
     password: str
 
+
 class UserRegister(UserCreate):
     phone_number: PhoneStr
+
 
 class UserPhoneResponse(BaseModel):
     phone_number: PhoneStr
 
     class Config:
         from_attributes = True
+
 
 class UserResponse(UserBase):
     id: str
@@ -32,6 +37,7 @@ class UserResponse(UserBase):
     class Config:
         from_attributes = True
 
+
 class UserListResponse(BaseModel):
     data: List[UserResponse]
 
@@ -40,6 +46,7 @@ class UserLogin(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
+
 
 class MessageBase(BaseModel):
     content: str
@@ -58,6 +65,7 @@ class MessageResponse(MessageBase):
     class Config:
         from_attributes = True
 
+
 class InterlocutorResponse(BaseModel):
     id: str
     username: str
@@ -68,6 +76,7 @@ class UserInDBbyPhone(BaseModel):
 
     class Config:
         from_attributes = True
+
 
 class Support(BaseModel):
     user_id: int
