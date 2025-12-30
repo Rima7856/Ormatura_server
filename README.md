@@ -33,8 +33,10 @@ GET http://0.0.0.0:8000/ # тут запуситься FastAPI
 
 # Остановка контейнера
 docker stop ormatura_server_container 
+
 # Перезапукс контейнера
 docker start ormatura_server_container
+
 # Удаление контейнера
 docker rm ormatura_server_container
 
