@@ -1,4 +1,7 @@
 # app/routers/chats
+import logging
+logger = logging.getLogger("ormatura")
+logger.info(f'Router starting')
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -26,7 +29,7 @@ def get_user_dialogs(db, user_id):
         .all()
     )
     # получаем уникальных собеседников
-    interlocutors = {}  # id → username
+    interlocutors = {}  # id - username
 
     for msg in dialogs:
         # если пользователь отправитель
@@ -37,7 +40,6 @@ def get_user_dialogs(db, user_id):
 
         # добавляем собеседника
         interlocutors[partner_id] = get_username_by_id(db, partner_id) or "Unknown"
-
 
     return interlocutors
 

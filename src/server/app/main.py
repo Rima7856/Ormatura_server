@@ -1,4 +1,7 @@
 # app/main.py
+from src.core.logger import setup_logger
+logger = setup_logger()
+
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
@@ -32,8 +35,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+logger.info("Server starting...")
+
 # if __name__ == "__main__":
 #     import uvicorn
+#     logger.info("Server starting...")
 #     uvicorn.run(
 #         "server.app.main:app",
 #         host="0.0.0.0",

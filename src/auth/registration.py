@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger("ormatura")
+
 from src.databases.database import SessionLocal
 from src.databases.models import User
 from src.auth.hashing_pass import pwd_context
@@ -23,7 +26,7 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
 
         # Хеширует пароль
         hashed_password = pwd_context.hash(password)
-        print("✅ Пароль захэширован")
+        logger.info("✅ Пароль захэширован")
         # created_at = datetime.utcnow()
         # Создает пользователя
         db_user = User(
@@ -36,13 +39,13 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
         db.commit()
 
         db.refresh(db_user)
-        print(f"✅ Пользователь создан с ID: {db_user.id}")
+        logger.info(f"✅ Пользователь создан с ID: {db_user.id}")
 
         return True, "Регистрация успешна", db_user
 
     except Exception as e:
-        print(f"❌ ОШИБКА при регистрации: {str(e)}")
-        print(f"❌ Тип ошибки: {type(e)}")
+        logger.error(f"❌ ОШИБКА при регистрации: {str(e)}")
+        logger.error(f"❌ Тип ошибки: {type(e)}")
         db.rollback()
         return False, f"Внутренняя ошибка сервера: {str(e)}", None
     # finally:

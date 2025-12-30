@@ -1,3 +1,8 @@
+import logging
+logger = logging.getLogger("ormatura")
+
+logger.info(f'Router starting')
+
 from fastapi import APIRouter # , Depends, HTTPException, Header
 
 router = APIRouter(prefix="", tags=["Status"])

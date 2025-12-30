@@ -1,3 +1,4 @@
+# cd src/requirements/
 # python working_with_requirements.py {name_framework}
 
 import sys
@@ -10,10 +11,6 @@ REQ_FILE = Path("requirements.txt")
 
 
 def parse_package(pkg: str):
-    """
-    httpx==0.26.0 -> (httpx, ==0.26.0)
-    fastapi -> (fastapi, "")
-    """
     match = re.match(r"^([a-zA-Z0-9_.-]+)(.*)$", pkg)
     if not match:
         raise ValueError("Некорректное имя пакета")

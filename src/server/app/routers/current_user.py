@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger("ormatura")
+
 from src.server.app.routers.auth_server import SECRET_KEY_FOR_TOKEN, ALGORITHM
 from sqlalchemy.orm import Session
 from src.databases import models
@@ -15,5 +18,6 @@ def get_current_user(token: str, db: Session):
         user = db.scalar(stmt)
         return user
 
-    except JWTError:
+    except JWTError as e:
+        logging.exception(e)
         return None

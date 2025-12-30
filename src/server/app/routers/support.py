@@ -1,3 +1,8 @@
+import logging
+logger = logging.getLogger("ormatura")
+
+logger.info('Router starting')
+
 from src.server.app.schemas import Support
 from fastapi import APIRouter, HTTPException, Header
 from datetime import datetime

@@ -1,4 +1,9 @@
 # app/routers/users.py
+import logging
+logger = logging.getLogger("ormatura")
+
+logger.info('Router starting')
+
 from alembic.util import status
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session

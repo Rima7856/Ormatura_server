@@ -1,4 +1,9 @@
 # app/routers/messages.py
+import logging
+logger = logging.getLogger("ormatura")
+
+logger.info(f'Router starting')
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 

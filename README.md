@@ -1,6 +1,10 @@
 <div align="center">
 
 # 💬  Вас приветствет сервер Ormatura. Современный мессенджер для россиян
+
+
+
+### Перед началом обязательно заполните файл .env в корне проекта!
 </div>
 
 ## 🛠️ Быстрый старт (локально!!!)
@@ -54,6 +58,7 @@ docker rm ormatura_server_container
 
 Ошибки от пользователей: DATABASE_MESSENGER/questions_from_id_user
 
+Логи: /src/core/logs/ (all.log, errors.log)
 
 
 **Разработано [Ogle](https://github.com/Rima7856), [Mathew](https://github.com/matvejg23854-afk)** 👩‍💻

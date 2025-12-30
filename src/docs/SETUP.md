@@ -29,4 +29,7 @@ taskkill /PID {здесь номер второго столбца перед Co
 taskkill /F /IM python.exe # Windows
 pkill python # Linux (x2) !!!
 # Все сессии в терминале
+
+# безопасно завершает все python процессы из каталога проекта
+ps -u rima -o pid,cmd | grep '/Ormatura_server' | grep python | awk '{print $1}' | xargs -r kill
 ```
