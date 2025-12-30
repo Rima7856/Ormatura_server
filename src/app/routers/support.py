@@ -1,6 +1,6 @@
 import logging
 
-from src.server.app.schemas import Support
+from src.app.schemas import Support
 from fastapi import APIRouter, HTTPException, Header
 from datetime import datetime
 from src.settings import get_config

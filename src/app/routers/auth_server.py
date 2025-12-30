@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from jose import jwt
 from datetime import datetime, timedelta
 
-from src.server.app.schemas import UserRegister, UserResponse, UserCreate
+from src.app.schemas import UserRegister, UserResponse, UserCreate
 from src.databases.models import User
 from src.databases.dependencies import get_db
 from src.auth.hashing_pass import pwd_context

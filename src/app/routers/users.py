@@ -3,7 +3,7 @@ import logging
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
-from src.server.app.schemas import UserListResponse, PhoneStr, UserInDBbyPhone
+from src.app.schemas import UserListResponse, PhoneStr, UserInDBbyPhone
 from src.databases import models
 from src.databases.dependencies import get_db
 from src.settings import get_config

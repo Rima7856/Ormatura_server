@@ -11,7 +11,7 @@ venv\Scripts\activate
 pip install -r src/requirements/requirements.txt
 
 # Запуск сервера (из домашней директории cd .. после того шага)
-python -m uvicorn src.server.app.main:app --reload
+python -m uvicorn src.app.main:app --reload
 
 # Для отлючения сервера и бота надо Ctrl+C
 ^C

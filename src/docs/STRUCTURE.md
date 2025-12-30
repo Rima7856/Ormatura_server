@@ -37,8 +37,7 @@ Ormatura_server/
     │   ├── requirements.dev.txt    # Dev-зависимости
     │   └── working_with_requirements.py # Скрипт для работы с requirements
     │
-    ├── 🖥️ server/                  # FastAPI сервер
-    │   └── app/
+    ├── 🖥️ app/
     │       ├── main.py             # Главный файл FastAPI
     │       ├── schemas.py          # Pydantic схемы
     │       └── routers/           # Маршруты API
