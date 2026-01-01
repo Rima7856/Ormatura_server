@@ -12,35 +12,41 @@
 ```bash
 # Создание образа
 docker build -t ormatura_server_image .
- 
-# Запуск контейнера на Windows (где -v - надо прописать путь к БД)
-docker run -d `
-  --name ormatura_server_container `
-  -p 8000:8000 `
-  -v "${PWD}\DATABASE_MESSENGER:/app/DATABASE_MESSENGER" `
-  --restart unless-stopped `
-  ormatura_server_image
 
 # Запуск контейнера на Linux 
 docker run -d \
-  --name ormatura_server_container \
+  --name ormatura_server \
   -p 8000:8000 \
+  --network host \
   -v "$PWD/DATABASE_MESSENGER:/app/DATABASE_MESSENGER" \
   --restart unless-stopped \
+  --env-file .env \
   ormatura_server_image
   
 GET http://0.0.0.0:8000/ # тут запуситься FastAPI
 
 # Остановка контейнера
-docker stop ormatura_server_container 
-
-# Перезапукс контейнера
-docker start ormatura_server_container
+docker stop ormatura_server
 
 # Удаление контейнера
-docker rm ormatura_server_container
+docker rm ormatura_server
+
+# Удаление образа
+docker rmi ormatura_server_image
 
 
+# Перезапукс контейнера
+docker start ormatura_server
+
+# Запуск контейнера на Windows (где -v - надо прописать путь к БД)
+docker run -d `
+  --name ormatura_server `
+  -p 8000:8000 `
+  --network host \ `
+  -v "${PWD}\DATABASE_MESSENGER:/app/DATABASE_MESSENGER" `
+  --restart unless-stopped `
+  --env-file .env `
+  ormatura_server_image
 ```
 
 

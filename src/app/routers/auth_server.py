@@ -19,8 +19,7 @@ logger.info('Router starting')
 
 data = get_config(True, True)
 
-SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = data.get('tg_bot'), data.get('tg_token')
-
+SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = data.get('tg_bot'), data.get('token')
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
