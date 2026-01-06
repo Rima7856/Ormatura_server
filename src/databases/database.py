@@ -1,12 +1,14 @@
 # app/databases.py
 import os
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
+from src.settings import settings
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, '../..'))
-db_path = os.path.join(project_root, 'DATABASE_MESSENGER', 'messenger.db')
+
+name_directory_mess = 'DATABASE_MESSENGER' if not settings.DEBUG else 'DATABASE_MESSENGER_TEST'
+db_path = os.path.join(project_root, name_directory_mess, 'messenger.db')
 
 # Создаем папку databases если её нет
 os.makedirs(os.path.dirname(db_path), exist_ok=True)

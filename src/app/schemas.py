@@ -1,7 +1,9 @@
 # app/schemas.py
 from datetime import datetime
-from pydantic import BaseModel, Field  # , constr
 from typing import Annotated, List
+
+from pydantic import BaseModel, Field, ConfigDict
+
 
 PhoneStr = Annotated[
     str,
@@ -24,18 +26,20 @@ class UserRegister(UserCreate):
 class UserPhoneResponse(BaseModel):
     phone_number: PhoneStr
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class UserResponse(UserBase):
     id: str
-    # phone_number: PhoneStr
     username: str
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
+
+
+class UserResponseLogin(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
 
 
 class UserListResponse(BaseModel):
@@ -62,8 +66,7 @@ class MessageResponse(MessageBase):
     receiver_id: str
     timestamp: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class InterlocutorResponse(BaseModel):
@@ -74,8 +77,7 @@ class InterlocutorResponse(BaseModel):
 class UserInDBbyPhone(BaseModel):
     user_in_db: bool
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class Support(BaseModel):

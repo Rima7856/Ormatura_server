@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from jose import jwt
 from datetime import datetime, timedelta
 
-from src.app.schemas import UserRegister, UserResponse, UserCreate
+from src.app.schemas import UserRegister, UserResponse, UserCreate, UserResponseLogin
 from src.databases.models import User
 from src.databases.dependencies import get_db
 from src.auth.hashing_pass import pwd_context
@@ -44,24 +44,24 @@ def register(user: UserRegister,
 
     if SECRET_KEY_FOR_TG_BOT != secret_key:
         raise HTTPException(status_code=403, detail='Forbideden')
-    success, message_text, user_data = register_user(
+    status_code, message_text, user_data = register_user(
         db,
         user.phone_number,
         user.username,
         user.password
     )
 
-    if success:
+    if status_code == 200:
         return user_data
     else:
-        raise HTTPException(status_code=400, detail=message_text)
+        raise HTTPException(status_code=status_code, detail=message_text)
 
 
-@router.post("/login")
+@router.post("/login", response_model=UserResponseLogin)
 def login(user: UserCreate, db: Session = Depends(get_db)):
     db_user = db.query(User).filter(User.username == user.username).first()
     if not db_user or not pwd_context.verify(user.password, db_user.hashed_password):
-        raise HTTPException(status_code=401, detail="Invalid credentials")
+        raise HTTPException(status_code=401, detail="Неверный логин или пароль")
 
     token = create_access_token({"sub": db_user.username})
     return {"access_token": token, "token_type": "bearer"}

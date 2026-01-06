@@ -1,3 +1,4 @@
+from pydantic_settings import BaseSettings
 import logging
 
 import os
@@ -28,3 +29,12 @@ def get_config(get_tg: bool = False, get_token: bool = False):
         config['token'] = val
 
     return config
+
+
+class Settings(BaseSettings):
+    DEBUG: bool = True
+    SECRET_KEY_FOR_TG_BOT: str = get_config(True)['tg_bot']
+    SECRET_KEY_FOR_TOKEN: str = get_config(False, True)['token']
+
+
+settings = Settings()

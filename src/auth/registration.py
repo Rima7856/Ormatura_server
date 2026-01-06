@@ -10,18 +10,18 @@ logger = logging.getLogger("ormatura")
 """Возвращает: (успех, сообщение, данные)"""
 
 
-def register_user(db: SessionLocal, phone_number: str, username: str, password: str) -> tuple[bool, str, any]:
+def register_user(db: SessionLocal, phone_number: str, username: str, password: str) -> tuple[int, str, any]:
     try:
         # Проверяет уникальность Telegram ID
         existing_phone_user = db.query(User).filter(User.phone_number == phone_number).first()
 
         if existing_phone_user:
-            return False, "Пользователь с таким телефоном уже существует", None
+            return 409, "Пользователь с таким телефоном уже существует", None
 
         # Проверяет уникальность username
         existing_username = db.query(User).filter(User.username == username).first()
         if existing_username:
-            return False, "Этот username уже занят", None
+            return 409, "Этот username уже занят", None
         # id_messenger = create_id_f()
 
         # Хеширует пароль
@@ -41,12 +41,12 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
         db.refresh(db_user)
         logger.info(f"✅ Пользователь создан с ID: {db_user.id}")
 
-        return True, "Регистрация успешна", db_user
+        return 200, "Регистрация успешна", db_user
 
     except Exception as e:
         logger.error(f"❌ ОШИБКА при регистрации: {str(e)}")
         logger.error(f"❌ Тип ошибки: {type(e)}")
         db.rollback()
-        return False, f"Внутренняя ошибка сервера: {str(e)}", None
+        return 400, f"Внутренняя ошибка сервера: {str(e)}", None
     # finally:
     #     db.close()

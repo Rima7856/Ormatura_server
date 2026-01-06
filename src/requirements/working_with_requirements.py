@@ -1,5 +1,6 @@
 # cd src/requirements/
 # python working_with_requirements.py {name_framework}
+# cd .. & cd ..
 
 import sys
 import subprocess

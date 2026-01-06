@@ -22,6 +22,7 @@ __pycache__/
 *.db
 *.sqlite3
 DATABASE_MESSENGER/
+DATABASE_MESSENGER_TEST/
 # Environment
 .env
 .venv/

@@ -21,6 +21,7 @@ __pycache__/
 *.log
 .venv/
 DATABASE_MESSENGER
+DATABASE_MESSENGER_TEST
 .vscode/
 .idea/
 .git/

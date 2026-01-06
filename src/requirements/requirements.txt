@@ -6,7 +6,6 @@ uvicorn[standard]==0.24.0
 sqlalchemy==2.0.23
 # пока не работает
 # asyncpg==0.29.0  # для PostgreSQL (если используешь SQLite — можно оставить)
-# python-dotenv==1.0.0  # для .env конфигураций (по желанию)
 
 # --- Авторизация, JWT, пароли ---
 python-jose==3.3.0
@@ -27,3 +26,7 @@ alembic==1.12.1   # миграции БД
 python-dotenv==1.2.1  # Read key-value pairs from a .env file and set them as environment variables
 
 flake8==7.3.0  # the modular source code checker: pep8 pyflakes and co
+
+pytest==9.0.2  # pytest: simple powerful testing with Python
+
+httpx==0.26.0 # The next generation HTTP client.
