@@ -1,7 +1,6 @@
-# app/routers/messages.py
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Header
 from sqlalchemy.orm import Session
 
 from src.app import schemas
@@ -21,10 +20,11 @@ logger.info('Router starting')
 
 @router.post("/", response_model=schemas.MessageResponse)
 def send_message(
-        message: schemas.MessageCreate,
-        token: str,
-        db: Session = Depends(get_db)
+    message: schemas.MessageCreate,
+    authorization: str = Header(...),
+    db: Session = Depends(get_db)
 ):
+    token = authorization.replace("Bearer ", "")
     user = get_current_user(token, db)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")

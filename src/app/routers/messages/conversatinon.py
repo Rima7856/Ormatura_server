@@ -1,4 +1,4 @@
-from fastapi import Depends, HTTPException  # ,  APIRouter
+from fastapi import Depends, HTTPException, Header  # ,  APIRouter
 from sqlalchemy.orm import Session
 
 from src.app.databases import models
@@ -10,9 +10,10 @@ from src.app.routers.current_user import get_current_user
 
 def get_conversation(
         other_user_id: str,
-        token: str,
+        authorization: str = Header(...),
         db: Session = Depends(get_db)
 ):
+    token = authorization.replace("Bearer ", "")
     user = get_current_user(token, db)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")

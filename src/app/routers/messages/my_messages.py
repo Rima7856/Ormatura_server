@@ -1,4 +1,4 @@
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Header
 from sqlalchemy.orm import Session
 
 from src.app.routers.current_user import get_current_user
@@ -8,9 +8,10 @@ from sqlalchemy import or_, select
 
 
 def get_my_messages(
-        token: str,
-        db: Session = Depends(get_db)
+    authorization: str = Header(...),
+    db: Session = Depends(get_db)
 ):
+    token = authorization.replace("Bearer ", "")
     user = get_current_user(token, db)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
