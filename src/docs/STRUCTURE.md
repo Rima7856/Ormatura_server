@@ -53,3 +53,6 @@ Ormatura_server/
     │           └── users.py        # Пользователи
     │
     └── settings.py                # Настройки проекта
+
+```
+### tree | grep -v '__pycache__' | grep -v '\.pyc$'
