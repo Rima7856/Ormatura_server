@@ -1,4 +1,3 @@
-# app/main.py
 from src.core.logger import setup_logger
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware

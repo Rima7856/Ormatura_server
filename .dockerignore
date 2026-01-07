@@ -27,3 +27,4 @@ DATABASE_MESSENGER_TEST
 .git/
 .gitignore
 logs
+logs_test

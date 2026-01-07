@@ -1,4 +1,4 @@
-from src.tests.files.change_to_debug import debug_settings
+from src.tests.files.SET.change_to_debug import debug_settings
 from fastapi.testclient import TestClient
 from src.app.main import app
 

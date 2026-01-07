@@ -1,4 +1,4 @@
-from fastapi import Depends, HTTPException, Header
+from fastapi import Depends, HTTPException, Header  #, APIRouter
 from sqlalchemy.orm import Session
 
 from src.app.routers.current_user import get_current_user
@@ -24,5 +24,4 @@ def get_my_messages(
         )
     ).order_by(models.Message.timestamp.asc())
 
-    messages = db.scalars(stmt).all()
-    return messages
+    return db.scalars(stmt).all()

@@ -1,9 +1,10 @@
 import logging
 import sys
 from pathlib import Path
+from src.settings import settings
 
 BASE_DIR = Path(__file__).resolve().parent
-LOG_DIR = BASE_DIR / "logs"
+LOG_DIR = BASE_DIR / "logs" if not settings.DEBUG else BASE_DIR / "logs_test"
 LOG_DIR.mkdir(exist_ok=True)
 
 

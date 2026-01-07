@@ -10,7 +10,7 @@ from src.app.databases.dependencies import get_db
 from src.app.routers.current_user import get_current_user
 
 from src.app.routers.messages.my_messages import get_my_messages
-from src.app.routers.messages.conversatinon import get_conversation
+from src.app.routers.messages.conversation import get_conversation
 
 router = APIRouter(prefix="/messages", tags=["Messages"])
 
@@ -29,7 +29,6 @@ def send_message(
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
 
-    # Проверяем, существует ли получатель
     receiver = db.get(models.User, message.receiver_id)
     if not receiver:
         raise HTTPException(status_code=404, detail="Receiver not found")
@@ -45,16 +44,18 @@ def send_message(
     return msg
 
 
-@router.get("/conversation/{other_user_id}", response_model=list[schemas.MessageResponse])
+@router.get("/conversation/{other_user_id}", response_model=dict[str, list[schemas.MessageResponse]])
 def conversation_endpoint(
-        other_user_id: str,
-        token: str,
-        db: Session = Depends(get_db)
+    other_user_id: str,
+    authorization: str = Header(...),
+    db: Session = Depends(get_db)
 ):
-    return get_conversation(other_user_id, token, db)
+    return {"data": get_conversation(other_user_id, authorization, db)}
 
 
-@router.get("/my", response_model=list[schemas.MessageResponse])
-async def my_messages_endpoint(token: str,
-                               db: Session = Depends(get_db)):
-    return get_my_messages(token, db)
+@router.get("/my", response_model=dict[str, list[schemas.MessageResponse]])
+def my_messages_endpoint(
+    authorization: str = Header(...),
+    db: Session = Depends(get_db)
+):
+    return {"data": get_my_messages(authorization, db)}

@@ -33,5 +33,6 @@ DATABASE_MESSENGER_TEST/
 # Logs
 *.log
 logs/
+logs_test/
 # Development files
 *.dev
