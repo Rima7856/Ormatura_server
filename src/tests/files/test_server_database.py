@@ -5,7 +5,7 @@ from datetime import datetime
 from src.tests.files.SET import client
 from src.settings import settings
 from src.app.databases.database import Base, engine
-from src.app.schemas import UserResponse, UserResponseLogin
+from src.app.schemas import UserResponse  # , UserResponseLogin
 from src.tests.files.SET.register_default_user import register_default_user
 
 

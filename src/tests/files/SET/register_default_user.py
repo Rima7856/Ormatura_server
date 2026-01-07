@@ -4,6 +4,7 @@ from src.tests.files.SET.__init__ import client
 SECRET_KEY_FOR_TG_BOT = settings.SECRET_KEY_FOR_TG_BOT
 HEADERS = {"X-Secret-Key": SECRET_KEY_FOR_TG_BOT}
 
+
 def register_default_user(if_need_json: bool = False):
     print()
     json_post = {

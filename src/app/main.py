@@ -3,7 +3,11 @@ from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
 from src.app.databases.create_tables import create_tables
-from src.app.routers import support, auth_server, users, identified_router, chats
+from src.app.routers.identify import identified_router
+from src.app.routers.users import users
+from src.app.routers.chats import chats
+from src.app.routers.support import support
+from src.app.routers.auth import auth_server
 from src.app.routers.messages import messages
 
 logger = setup_logger()

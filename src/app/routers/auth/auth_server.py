@@ -10,8 +10,8 @@ from datetime import datetime, timedelta
 from src.app.schemas import UserRegister, UserResponse, UserCreate, UserResponseLogin
 from src.app.databases.models import User
 from src.app.databases.dependencies import get_db
-from src.app.auth.hashing_pass import pwd_context
-from src.app.auth.registration import register_user
+from src.app.routers.auth.hashing_pass import pwd_context
+from src.app.routers.auth.registration import register_user
 from src.settings import settings
 
 logger = logging.getLogger("ormatura")
