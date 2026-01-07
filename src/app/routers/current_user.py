@@ -1,7 +1,7 @@
 import logging
 from src.app.routers.auth_server import SECRET_KEY_FOR_TOKEN, ALGORITHM
 from sqlalchemy.orm import Session
-from src.databases import models
+from src.app.databases import models
 from jose import jwt, JWTError
 from sqlalchemy import select
 

@@ -1,5 +1,5 @@
-from src.databases.database import SessionLocal
-from src.databases.models import User
+from src.app.databases.database import SessionLocal
+from src.app.databases.models import User
 from zoneinfo import ZoneInfo
 import logging
 

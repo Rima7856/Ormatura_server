@@ -2,8 +2,8 @@
 from sqlalchemy import Column, String, ForeignKey, DateTime, Text
 from sqlalchemy.orm import relationship
 from datetime import datetime
-from src.databases.database import Base
-from src.databases.create_id import create_id_f
+from src.app.databases.database import Base
+from src.app.databases.create_id import create_id_f
 
 
 class Message(Base):

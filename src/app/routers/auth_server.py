@@ -8,18 +8,16 @@ from jose import jwt
 from datetime import datetime, timedelta
 
 from src.app.schemas import UserRegister, UserResponse, UserCreate, UserResponseLogin
-from src.databases.models import User
-from src.databases.dependencies import get_db
-from src.auth.hashing_pass import pwd_context
-from src.auth.registration import register_user
-from src.settings import get_config
+from src.app.databases.models import User
+from src.app.databases.dependencies import get_db
+from src.app.auth.hashing_pass import pwd_context
+from src.app.auth.registration import register_user
+from src.settings import settings
 
 logger = logging.getLogger("ormatura")
 logger.info('Router starting')
 
-data = get_config(True, True)
-
-SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = data.get('tg_bot'), data.get('token')
+SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = settings.SECRET_KEY_FOR_TG_BOT, settings.SECRET_KEY_FOR_TOKEN
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60

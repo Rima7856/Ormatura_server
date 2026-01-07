@@ -1,8 +1,8 @@
 from fastapi import Depends, HTTPException  # ,  APIRouter
 from sqlalchemy.orm import Session
 
-from src.databases import models
-from src.databases.dependencies import get_db
+from src.app.databases import models
+from src.app.databases.dependencies import get_db
 
 from sqlalchemy import or_, select
 from src.app.routers.current_user import get_current_user

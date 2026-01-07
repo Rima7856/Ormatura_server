@@ -1,4 +1,4 @@
-from src.tests.files.test_files import client
+from src.tests.files.__init__ import client
 
 
 def test_root():

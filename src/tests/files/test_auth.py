@@ -2,9 +2,9 @@ import uuid
 import pytest
 from datetime import datetime
 
-from src.tests.files.test_files import client
+from src.tests.files.__init__ import client
 from src.settings import settings
-from src.databases.database import Base, engine
+from src.app.databases.database import Base, engine
 from src.app.schemas import UserResponse, UserResponseLogin
 
 

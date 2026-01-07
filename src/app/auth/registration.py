@@ -1,7 +1,7 @@
 import logging
-from src.databases.database import SessionLocal
-from src.databases.models import User
-from src.auth.hashing_pass import pwd_context
+from src.app.databases.database import SessionLocal
+from src.app.databases.models import User
+from src.app.auth.hashing_pass import pwd_context
 # from datetime import datetime
 # from databases.create_id import create_id_f
 

@@ -3,15 +3,13 @@ import logging
 from src.app.schemas import Support
 from fastapi import APIRouter, HTTPException, Header
 from datetime import datetime
-from src.settings import get_config
+from src.settings import settings
 
+
+SECRET_KEY_FOR_TG_BOT = settings.SECRET_KEY_FOR_TG_BOT
 
 logger = logging.getLogger("ormatura")
 logger.info('Router starting')
-
-data = get_config(True, True)
-
-SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = data.get('tg_bot'), data.get('token')
 
 router = APIRouter(prefix="/support", tags=["Support"])
 

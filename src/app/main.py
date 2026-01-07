@@ -3,7 +3,7 @@ from src.core.logger import setup_logger
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
-from src.databases.create_tables import create_tables
+from src.app.databases.create_tables import create_tables
 from src.app.routers import support, auth_server, users, identified_router, chats
 from src.app.routers.messages import messages
 

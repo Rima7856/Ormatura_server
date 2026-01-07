@@ -1,40 +1,18 @@
-from pydantic_settings import BaseSettings
-import logging
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
 
-import os
-from dotenv import load_dotenv
-
-
-logger = logging.getLogger("ormatura")
-
-
-def get_config(get_tg: bool = False, get_token: bool = False):
-    load_dotenv()
-    config = {}
-
-    if get_tg:
-        val = os.getenv('SECRET_KEY_FOR_TG_BOT')
-        if not val:
-            logger.exception(
-                "SECRET_KEY_FOR_TG_BOT is missing")
-            raise ValueError("SECRET_KEY_FOR_TG_BOT is missing")
-        config['tg_bot'] = val
-
-    if get_token:
-        val = os.getenv('SECRET_KEY_FOR_TOKEN')
-        if not val:
-            logger.exception(
-                "SECRET_KEY_FOR_TOKEN is missing")
-            raise ValueError("SECRET_KEY_FOR_TOKEN is missing")
-        config['token'] = val
-
-    return config
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 
 class Settings(BaseSettings):
-    DEBUG: bool = True
-    SECRET_KEY_FOR_TG_BOT: str = get_config(True)['tg_bot']
-    SECRET_KEY_FOR_TOKEN: str = get_config(False, True)['token']
+    DEBUG: bool = False
+    SECRET_KEY_FOR_TG_BOT: str
+    SECRET_KEY_FOR_TOKEN: str
+
+    model_config = SettingsConfigDict(
+        env_file=BASE_DIR / ".env",
+        env_file_encoding="utf-8"
+    )
 
 
 settings = Settings()

@@ -4,17 +4,15 @@ import logging
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
 from src.app.schemas import UserListResponse, PhoneStr, UserInDBbyPhone
-from src.databases import models
-from src.databases.dependencies import get_db
-from src.settings import get_config
+from src.app.databases import models
+from src.app.databases.dependencies import get_db
+from src.settings import settings
 
 
 logger = logging.getLogger("ormatura")
 logger.info('Router starting')
 
-data = get_config(True)
-
-SECRET_KEY_FOR_TG_BOT = data.get('tg_bot')
+SECRET_KEY_FOR_TG_BOT = settings.SECRET_KEY_FOR_TG_BOT
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
