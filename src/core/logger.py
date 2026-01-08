@@ -16,6 +16,7 @@ else:
 
 LOG_DIR.mkdir(exist_ok=True)
 
+
 def setup_logger():
     logger = logging.getLogger("ormatura")
     logger.setLevel(logging.DEBUG)

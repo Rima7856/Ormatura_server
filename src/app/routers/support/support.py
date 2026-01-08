@@ -18,7 +18,8 @@ def save_suggestion(user_id: int,
                     username: str,
                     user_first_ser_names: str,
                     text: str,
-                    filename: str = "DATABASE_MESSENGER/questions_from_id_user" if not settings.TESTING else "DATABASE_MESSENGER_TEST/questions_from_id_user"
+                    filename: str = "DATABASE_MESSENGER/questions_from_id_user" if not settings.TESTING
+                    else "DATABASE_MESSENGER_TEST/questions_from_id_user"
                     ):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open(filename, "a", encoding="utf-8") as file:
