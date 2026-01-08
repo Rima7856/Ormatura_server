@@ -7,12 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 TEST_LOGS_DIR = BASE_DIR / "tests" / "logs"
 CORE_LOGS_DIR = BASE_DIR / "core" / "logs"
 
-if settings.TESTING:
-    LOG_DIR = TEST_LOGS_DIR
-    print(f"Тестовый режим. Логи в: {LOG_DIR}")
-else:
-    LOG_DIR = CORE_LOGS_DIR
-    print(f"Рабочий режим. Логи в: {LOG_DIR}")
+LOG_DIR = TEST_LOGS_DIR if settings.TESTING else CORE_LOGS_DIR
 
 LOG_DIR.mkdir(exist_ok=True)
 
