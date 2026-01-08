@@ -1,9 +1,14 @@
-# app/models.py
 from sqlalchemy import Column, String, ForeignKey, DateTime, Text
 from sqlalchemy.orm import relationship
 from datetime import datetime
+import uuid
+
 from src.app.databases.database import Base
-from src.app.databases.create_id import create_id_f
+
+
+def create_id_f():
+    user_id = uuid.uuid4()
+    return str(user_id)
 
 
 class Message(Base):
