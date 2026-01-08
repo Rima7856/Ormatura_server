@@ -6,6 +6,7 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 
 class Settings(BaseSettings):
     DEBUG: bool = False
+    TESTING: bool = False
     SECRET_KEY_FOR_TG_BOT: str
     SECRET_KEY_FOR_TOKEN: str
 

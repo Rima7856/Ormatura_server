@@ -1,4 +1,4 @@
 from src.settings import settings
-settings.DEBUG = True
+settings.TESTING = True
 
-debug_settings = settings.DEBUG
+debug_settings = settings.TESTING
