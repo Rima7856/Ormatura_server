@@ -1,4 +1,3 @@
-# app/routers/chats
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException
