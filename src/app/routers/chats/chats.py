@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 # from jose import jwt, JWTError
 from src.app import schemas
 from src.app.databases.dependencies import get_db
-from src.app.routers.current_user import get_current_user
+from src.app.routers.user import get_current_user
 from sqlalchemy import or_
 from src.app.databases.models import Message, User
 
