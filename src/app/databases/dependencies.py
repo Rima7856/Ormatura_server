@@ -1,4 +1,3 @@
-# app/dependencies.py
 from src.app.databases.database import SessionLocal
 
 
