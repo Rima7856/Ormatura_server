@@ -1,5 +1,5 @@
-# create_tables.py
 import logging
+
 from src.app.databases.database import engine
 from src.app.databases.models import Base
 
