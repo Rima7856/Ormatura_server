@@ -1,4 +1,4 @@
-from fastapi import Depends, HTTPException, Header  # ,  APIRouter
+from fastapi import Depends, HTTPException  # , Header  ,  APIRouter
 from sqlalchemy.orm import Session
 
 from src.app.databases import models
@@ -10,7 +10,7 @@ from src.app.routers.user import get_current_user
 
 def get_conversation(
         other_user_id: str,
-        token: str ,
+        token: str,
         db: Session = Depends(get_db)
 ):
     user = get_current_user(token, db)

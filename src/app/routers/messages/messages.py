@@ -1,6 +1,6 @@
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException, Header
+from fastapi import APIRouter, Depends, HTTPException  # , Header
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
@@ -18,6 +18,7 @@ router = APIRouter(prefix="/messages", tags=["Messages"])
 logger = logging.getLogger("ormatura")
 logger.info('Router starting')
 security = HTTPBearer()
+
 
 @router.post("/", response_model=schemas.MessageResponse)
 def send_message(
@@ -49,7 +50,7 @@ def send_message(
 @router.get("/conversation/{other_user_id}", response_model=dict[str, list[schemas.MessageResponse]])
 def conversation_endpoint(
     other_user_id: str,
-        credentials: HTTPAuthorizationCredentials = Depends(security),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
     token = credentials.credentials
