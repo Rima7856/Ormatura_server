@@ -10,10 +10,9 @@ from src.app.routers.user import get_current_user
 
 def get_conversation(
         other_user_id: str,
-        authorization: str = Header(...),
+        token: str ,
         db: Session = Depends(get_db)
 ):
-    token = authorization.replace("Bearer ", "")
     user = get_current_user(token, db)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")

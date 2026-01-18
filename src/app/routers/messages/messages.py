@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Header
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
 from src.app import schemas
@@ -16,15 +17,16 @@ router = APIRouter(prefix="/messages", tags=["Messages"])
 
 logger = logging.getLogger("ormatura")
 logger.info('Router starting')
-
+security = HTTPBearer()
 
 @router.post("/", response_model=schemas.MessageResponse)
 def send_message(
     message: schemas.MessageCreate,
-    authorization: str = Header(...),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
-    token = authorization.replace("Bearer ", "")
+    token = credentials.credentials
+
     user = get_current_user(token, db)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
@@ -47,15 +49,17 @@ def send_message(
 @router.get("/conversation/{other_user_id}", response_model=dict[str, list[schemas.MessageResponse]])
 def conversation_endpoint(
     other_user_id: str,
-    authorization: str = Header(...),
+        credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
-    return {"data": get_conversation(other_user_id, authorization, db)}
+    token = credentials.credentials
+    return {"data": get_conversation(other_user_id, token, db)}
 
 
 @router.get("/my", response_model=dict[str, list[schemas.MessageResponse]])
 def my_messages_endpoint(
-    authorization: str = Header(...),
+    credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):
-    return {"data": get_my_messages(authorization, db)}
+    token = credentials.credentials
+    return {"data": get_my_messages(token, db)}
