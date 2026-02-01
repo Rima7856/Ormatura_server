@@ -310,3 +310,147 @@ def test_third_user_cannot_see_others_messages(default_headers, users, tokens):
     resp_conv = client.get(f"/messages/conversation/{users['user2'].id}", headers=headers3)
     assert resp_conv.status_code == 200
     assert len(resp_conv.json()["data"]) == 0  # ничего не должно быть
+
+
+# --------------------
+# /chats
+# --------------------
+
+
+def test_chats_after_message(users, tokens):
+    """
+    user1 отправил сообщение user2 → у user1 должен быть чат с user2
+    """
+    headers = {
+        "Authorization": f"Bearer {tokens['user1']}"
+    }
+
+    resp = client.get("/chats/", headers=headers)
+    assert resp.status_code == 200
+
+    data = resp.json()["data"]
+    assert len(data) == 1
+
+    chat = data[0]
+    assert chat["id"] == users["user2"].id
+    assert chat["username"] == users["user2"].username
+
+
+def test_chats_visible_for_receiver(users, tokens):
+    """
+    user2 тоже должен видеть чат с user1
+    """
+    headers = {
+        "Authorization": f"Bearer {tokens['user2']}"
+    }
+
+    resp = client.get("/chats/", headers=headers)
+    assert resp.status_code == 200
+
+    data = resp.json()["data"]
+    assert len(data) == 1
+
+    chat = data[0]
+    assert chat["id"] == users["user1"].id
+    assert chat["username"] == users["user1"].username
+
+
+def test_chats_invalid_token(tokens):
+    headers = {
+        "Authorization": f"Bearer {tokens['user1']}1"
+    }
+
+    resp = client.get("/chats/", headers=headers)
+    assert resp.status_code == 401
+    assert resp.json()["detail"] == "Invalid token"
+
+
+def test_chats_empty_for_new_user(default_headers):
+    """
+    Новый пользователь без сообщений → пустой список чатов
+    """
+    # регистрируем
+    json_post = {
+        "username": "no_chats_user",
+        "password": "string",
+        "phone_number": "+1234567000"
+    }
+    resp = client.post("/auth/register", json=json_post, headers=default_headers)
+    assert resp.status_code == 200
+
+    # логинимся
+    resp_login = client.post(
+        "/auth/login",
+        json={"username": "no_chats_user", "password": "string"},
+        headers=default_headers
+    )
+    assert resp_login.status_code == 200
+    token = resp_login.json()["access_token"]
+
+    headers = {"Authorization": f"Bearer {token}"}
+
+    resp_chats = client.get("/chats/", headers=headers)
+    assert resp_chats.status_code == 200
+    assert resp_chats.json()["data"] == []
+
+
+# --------------------
+# /support
+# --------------------
+
+def test_support_success(default_headers):
+    payload = {
+        "user_id": 1,
+        "username": "test_user",
+        "user_first_ser_names": "Test User",
+        "text": "Помогите, пожалуйста"
+    }
+
+    resp = client.post(
+        "/support/",
+        json=payload,
+        headers=default_headers
+    )
+
+    assert resp.status_code == 200
+    data = resp.json()
+
+    assert data["user_id"] == payload["user_id"]
+    assert data["username"] == payload["username"]
+    assert data["user_first_ser_names"] == payload["user_first_ser_names"]
+    assert data["text"] == payload["text"]
+
+
+def test_support_invalid_secret_key():
+    payload = {
+        "user_id": 1,
+        "username": "test_user",
+        "user_first_ser_names": "Test User",
+        "text": "Помогите"
+    }
+
+    resp = client.post(
+        "/support/",
+        json=payload,
+        headers={"X-Secret-Key": "WRONG_KEY"}
+    )
+
+    assert resp.status_code == 403
+    assert resp.json()["detail"] == "Forbideden"
+
+
+def test_support_without_secret_key():
+    payload = {
+        "user_id": 1,
+        "username": "test_user",
+        "user_first_ser_names": "Test User",
+        "text": "Помогите"
+    }
+
+    resp = client.post(
+        "/support/",
+        json=payload
+    )
+
+    assert resp.status_code == 403
+    assert resp.json()["detail"] == "Forbideden"
