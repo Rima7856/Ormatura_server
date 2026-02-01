@@ -4,11 +4,11 @@ from starlette.middleware.cors import CORSMiddleware
 
 from src.app.databases.create_tables import create_tables
 from src.app.routers.identify import identified_router
-from src.app.routers.users import users
-from src.app.routers.chats import chats
+from src.app.routers.users.users import users_router
+from src.app.routers.chats.chats import chats_router
 from src.app.routers.support import support
 from src.app.routers.auth import auth_server
-from src.app.routers.messages import messages
+from src.app.routers.messages.messages import messages_router
 
 logger = setup_logger()
 
@@ -19,9 +19,9 @@ app = FastAPI(title="Messenger API")
 
 app.include_router(identified_router.router)
 app.include_router(auth_server.router)
-app.include_router(users.router)
-app.include_router(messages.router)
-app.include_router(chats.router)
+app.include_router(users_router)
+app.include_router(messages_router)
+app.include_router(chats_router)
 app.include_router(support.router)
 
 
