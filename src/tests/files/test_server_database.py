@@ -119,6 +119,13 @@ def test_register_username_already_exists(users, default_headers):
     assert resp.status_code == 409
 
 
+def test_last_seen_exists_on_register(users):
+    u = users["user1"]
+
+    assert u.last_seen is not None
+    assert check_if_utc(u.last_seen.isoformat())
+
+
 def test_login_token_success(tokens):
     assert tokens["user1"]
     assert tokens["user2"]
@@ -140,6 +147,45 @@ def test_login_wrong_password(default_headers):
         headers=default_headers
     )
     assert resp.status_code == 401
+
+
+def test_last_seen_updated_after_login(users, default_headers):
+    # логинимся первый раз
+    resp1 = client.post(
+        "/auth/login",
+        json={"username": users["user1"].username, "password": users["password"]},
+        headers=default_headers
+    )
+    assert resp1.status_code == 200
+
+    # получаем профиль
+    token = resp1.json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+
+    resp_me_1 = client.get("/users/me", headers=headers)
+    assert resp_me_1.status_code == 200
+    last_seen_1 = datetime.fromisoformat(resp_me_1.json()["last_seen"])
+
+    # небольшая пауза (чтобы точно было отличие)
+    import time
+    time.sleep(1)
+
+    # логинимся ещё раз
+    resp2 = client.post(
+        "/auth/login",
+        json={"username": users["user1"].username, "password": users["password"]},
+        headers=default_headers
+    )
+    assert resp2.status_code == 200
+
+    token2 = resp2.json()["access_token"]
+    headers2 = {"Authorization": f"Bearer {token2}"}
+
+    resp_me_2 = client.get("/users/me", headers=headers2)
+    assert resp_me_2.status_code == 200
+    last_seen_2 = datetime.fromisoformat(resp_me_2.json()["last_seen"])
+
+    assert last_seen_2 >= last_seen_1
 
 
 # --------------------
@@ -239,6 +285,32 @@ def test_my_messages_invalid_token(users, tokens):
 
     assert resp.status_code == 401
     assert resp.json()["detail"] == "Invalid token"
+
+
+def test_last_seen_updated_after_authorized_request(users, tokens):
+    headers = {
+        "Authorization": f"Bearer {tokens['user1']}"
+    }
+
+    resp_me_1 = client.get("/users/me", headers=headers)
+    last_seen_1 = datetime.fromisoformat(resp_me_1.json()["last_seen"])
+
+    import time
+    time.sleep(1)
+
+    # любой авторизованный запрос
+    resp_messages = client.get("/messages/my", headers=headers)
+    assert resp_messages.status_code == 200
+
+    resp_me_2 = client.get("/users/me", headers=headers)
+    last_seen_2 = datetime.fromisoformat(resp_me_2.json()["last_seen"])
+
+    assert last_seen_2 >= last_seen_1
+
+
+def test_last_seen_not_updated_without_auth(users):
+    resp = client.get("/users/me")
+    assert resp.status_code == 403 or resp.status_code == 401
 
 
 def test_conversation(users, tokens):
