@@ -73,6 +73,7 @@ class InterlocutorResponse(BaseModel):
     id: str
     username: str
 
+
 class ChatsResponse(BaseModel):
     data: List[InterlocutorResponse]
 
