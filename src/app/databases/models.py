@@ -33,6 +33,7 @@ class User(Base):
     username = Column(String(50), unique=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
+    last_seen = Column(DateTime, default=datetime.utcnow)
 
     # Отношения (правильные названия)
     messages_sent = relationship("Message", foreign_keys="Message.sender_id", back_populates="sender")
