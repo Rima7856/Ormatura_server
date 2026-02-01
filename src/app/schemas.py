@@ -33,7 +33,7 @@ class UserResponse(UserBase):
     id: str
     username: str
     created_at: datetime
-
+    last_seen: datetime
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -72,6 +72,9 @@ class MessageResponse(MessageBase):
 class InterlocutorResponse(BaseModel):
     id: str
     username: str
+
+class ChatsResponse(BaseModel):
+    data: List[InterlocutorResponse]
 
 
 class UserInDBbyPhone(BaseModel):
