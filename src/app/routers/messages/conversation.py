@@ -1,19 +1,28 @@
-from fastapi import Depends, HTTPException  # , Header  ,  APIRouter
+import logging
+
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi import Depends, HTTPException, APIRouter  # , Header
 from sqlalchemy.orm import Session
+from sqlalchemy import or_, select
 
 from src.app.databases import models
 from src.app.databases.dependencies import get_db
+from src.app.routers.jwt.user import get_current_user
+from src.app import schemas
 
-from sqlalchemy import or_, select
-from src.app.routers.user import get_current_user
+
+router = APIRouter()
+security = HTTPBearer()
+logger = logging.getLogger("ormatura")
+logger.info('Endpoint starting')
 
 
 def get_conversation(
         other_user_id: str,
-        token: str,
+        credentials,
         db: Session = Depends(get_db)
 ):
-    user = get_current_user(token, db)
+    user = get_current_user(credentials, db)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
 
@@ -32,3 +41,12 @@ def get_conversation(
 
     messages = db.scalars(stmt).all()
     return messages
+
+
+@router.get("/conversation/{other_user_id}", response_model=dict[str, list[schemas.MessageResponse]])
+def conversation_endpoint(
+    other_user_id: str,
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+    db: Session = Depends(get_db)
+):
+    return {"data": get_conversation(other_user_id, credentials, db)}
