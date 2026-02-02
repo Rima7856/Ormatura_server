@@ -34,6 +34,7 @@ class UserResponse(UserBase):
     username: str
     created_at: datetime
     last_seen: datetime
+    avatar_url: str | None
     model_config = ConfigDict(from_attributes=True)
 
 
