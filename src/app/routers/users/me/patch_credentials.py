@@ -17,7 +17,7 @@ logger.info('Router starting')
 router = APIRouter()
 
 
-@router.patch("/")
+@router.patch("/username")
 def change_username(credentials: HTTPAuthorizationCredentials = Depends(security)):
     return {'data': 'none'}
 
