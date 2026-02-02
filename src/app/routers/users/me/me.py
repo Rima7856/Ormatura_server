@@ -12,7 +12,9 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 logger.info('Endpoint starting')
 security = HTTPBearer()
-users_me_router = APIRouter(prefix="/me", tags=["Profile"], dependencies=[Depends(get_current_user_and_update_last_seen)])
+users_me_router = APIRouter(prefix="/me",
+                            tags=["Profile"],
+                            dependencies=[Depends(get_current_user_and_update_last_seen)])
 
 
 @users_me_router.get('/', response_model=UserResponse)
