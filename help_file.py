@@ -1,5 +1,6 @@
 import os
 
+
 def analyze_code(directory=".", exclude_dirs=None, exclude_ext=None):
     if exclude_dirs is None:
         exclude_dirs = {".venv", ".idea", "__pycache__", ".git"}
@@ -47,13 +48,27 @@ def analyze_code(directory=".", exclude_dirs=None, exclude_ext=None):
         total_comments += stats["comments"]
         total_empty += stats["empty"]
         total_lines = stats["code"] + stats["comments"] + stats["empty"]
-        code_percent = stats["code"] / total_lines * 100 if total_lines else 0
-        print(f"{folder:<30} {stats['files']:>5} {stats['code']:>6} {stats['comments']:>6} {stats['empty']:>6} {code_percent:>6.1f}%")
+        code_percent = (stats["code"] /
+                        total_lines * 100) if total_lines\
+            else 0
+        print(f"{folder:<30}"
+              f" {stats['files']:>5}"
+              f" {stats['code']:>6} "
+              f"{stats['comments']:>6} "
+              f"{stats['empty']:>6} {
+              code_percent:>6.1f}%")
 
-    total_lines = total_code + total_comments + total_empty
+    total_lines = total_code + total_comments
+    total_lines += total_empty
     total_code_percent = total_code / total_lines * 100 if total_lines else 0
     print("-" * 65)
-    print(f"{'Итого':<30} {total_files:>5} {total_code:>6} {total_comments:>6} {total_empty:>6} {total_code_percent:>6.1f}%")
+    print(f"{'Итого':<30}"
+          f" {total_files:>5}"
+          f" {total_code:>6}"
+          f" {total_comments:>6}"
+          f" {total_empty:>6} "
+          f"{total_code_percent:>6.1f}%")
+
 
 if __name__ == "__main__":
     analyze_code("src")

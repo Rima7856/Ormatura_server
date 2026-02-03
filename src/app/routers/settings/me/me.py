@@ -13,6 +13,7 @@ logger.info('Endpoint starting')
 security = HTTPBearer()
 users_me_router = APIRouter(prefix="/me")
 
+
 @users_me_router.get('/', response_model=UserResponse)
 def info_me(credentials: HTTPAuthorizationCredentials = Depends(security),
             db: Session = Depends(get_db)):
