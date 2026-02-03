@@ -162,7 +162,7 @@ def test_last_seen_updated_after_login(users, default_headers):
     token = resp1.json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
 
-    resp_me_1 = client.get("/users/me", headers=headers)
+    resp_me_1 = client.get("/settings/me", headers=headers)
     assert resp_me_1.status_code == 200
     last_seen_1 = datetime.fromisoformat(resp_me_1.json()["last_seen"])
 
@@ -181,7 +181,7 @@ def test_last_seen_updated_after_login(users, default_headers):
     token2 = resp2.json()["access_token"]
     headers2 = {"Authorization": f"Bearer {token2}"}
 
-    resp_me_2 = client.get("/users/me", headers=headers2)
+    resp_me_2 = client.get("/settings/me", headers=headers2)
     assert resp_me_2.status_code == 200
     last_seen_2 = datetime.fromisoformat(resp_me_2.json()["last_seen"])
 
@@ -292,7 +292,7 @@ def test_last_seen_updated_after_authorized_request(users, tokens):
         "Authorization": f"Bearer {tokens['user1']}"
     }
 
-    resp_me_1 = client.get("/users/me", headers=headers)
+    resp_me_1 = client.get("/settings/me", headers=headers)
     last_seen_1 = datetime.fromisoformat(resp_me_1.json()["last_seen"])
 
     import time
@@ -302,14 +302,14 @@ def test_last_seen_updated_after_authorized_request(users, tokens):
     resp_messages = client.get("/messages/my", headers=headers)
     assert resp_messages.status_code == 200
 
-    resp_me_2 = client.get("/users/me", headers=headers)
+    resp_me_2 = client.get("/settings/me", headers=headers)
     last_seen_2 = datetime.fromisoformat(resp_me_2.json()["last_seen"])
 
     assert last_seen_2 >= last_seen_1
 
 
 def test_last_seen_not_updated_without_auth(users):
-    resp = client.get("/users/me")
+    resp = client.get("/settings/me")
     assert resp.status_code == 403 or resp.status_code == 401
 
 
