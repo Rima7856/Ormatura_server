@@ -22,8 +22,11 @@ def save_suggestion(user_id: int,
                     else "DATABASE_MESSENGER_TEST/questions_from_id_user"
                     ):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    text = f"[{timestamp}] User @{username} {user_first_ser_names} id({user_id}) ----  {text}\n"
+
     with open(filename, "a", encoding="utf-8") as file:
-        file.write(f"[{timestamp}] User @{username} {user_first_ser_names} id({user_id}) ----  {text}\n")
+        file.write(text)
 
 
 @router.post("/", response_model=Support)
