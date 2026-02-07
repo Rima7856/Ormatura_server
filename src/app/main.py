@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
 from src.app.databases.create_tables import create_tables
+
 from src.app.routers.identify import identified_router
 from src.app.routers.users.users import users_router
 from src.app.routers.chats.chats import chats_router
@@ -10,6 +11,8 @@ from src.app.routers.support import support
 from src.app.routers.auth import auth_server
 from src.app.routers.messages.messages import messages_router
 from src.app.routers.settings.settings import settings_router
+from src.app.routers.none.none import none_router
+
 logger = setup_logger()
 
 create_tables()
@@ -24,6 +27,7 @@ app.include_router(messages_router)
 app.include_router(chats_router)
 app.include_router(support.router)
 app.include_router(settings_router)
+app.include_router(none_router)
 
 origins = [
     "https://ormatura.ru",
