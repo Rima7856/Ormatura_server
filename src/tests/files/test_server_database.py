@@ -201,7 +201,7 @@ def test_get_users_info(users):
 
 def test_user_in_db(users, default_headers):
     resp = client.get(
-        "/users/user_in_db",
+        "/users/info/user_in_db",
         headers={"X-Phone-Number": users["phone"], **default_headers}
     )
     assert resp.status_code == 200

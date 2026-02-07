@@ -11,10 +11,10 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 logger.info('Endpoint starting')
 security = HTTPBearer()
-users_me_router = APIRouter(prefix="/me")
+settings_me = APIRouter(prefix="/me")
 
 
-@users_me_router.get('/', response_model=UserResponse)
+@settings_me.get('/', response_model=UserResponse)
 def info_me(credentials: HTTPAuthorizationCredentials = Depends(security),
             db: Session = Depends(get_db)):
     user = get_current_user(credentials, db)
@@ -25,4 +25,4 @@ def info_me(credentials: HTTPAuthorizationCredentials = Depends(security),
     return user
 
 
-users_me_router.include_router(patch_router)
+settings_me.include_router(patch_router)

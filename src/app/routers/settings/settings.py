@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-from src.app.routers.settings.me.me import users_me_router as me_router
+from src.app.routers.settings.me.me import settings_me as me_router
 from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 
 
