@@ -50,6 +50,7 @@ class UserListResponse(BaseModel):
 class UserInfoResponse(BaseModel):
     user: UserResponse
 
+
 class UserLogin(BaseModel):
     access_token: str
     token_type: str = "bearer"

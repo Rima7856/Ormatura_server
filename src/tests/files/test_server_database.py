@@ -211,6 +211,7 @@ def test_user_in_db(users, default_headers):
 # /users/info/id
 # --------------------
 
+
 def test_get_user_by_id_success(users):
     """
     Проверяем получение пользователя по id

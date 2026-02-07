@@ -55,8 +55,8 @@ def analyze_code(directory=".", exclude_dirs=None, exclude_ext=None):
               f" {stats['files']:>5}"
               f" {stats['code']:>6} "
               f"{stats['comments']:>6} "
-              f"{stats['empty']:>6} {
-              code_percent:>6.1f}%")
+              f"{stats['empty']:>6} "
+              f"{code_percent:>6.1f}%")
 
     total_lines = total_code + total_comments
     total_lines += total_empty

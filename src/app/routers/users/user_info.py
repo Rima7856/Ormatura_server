@@ -11,6 +11,7 @@ from src.app.routers.users.user_list import (Session,
 router = APIRouter()
 logger.info('Endpoint starting')
 
+
 @router.get('/info/id', response_model=UserInfoResponse)
 def get_users(user_id: str, db: Session = Depends(get_db)):
     user = db.get(models.User, user_id)
