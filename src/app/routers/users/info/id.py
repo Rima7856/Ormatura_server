@@ -13,7 +13,7 @@ logger.info('Endpoint starting')
 
 
 @router.get('/id', response_model=UserInfoResponse)
-def get_users(user_id: str, db: Session = Depends(get_db)):
+def get_user_by_id(user_id: str, db: Session = Depends(get_db)):
     user = db.get(models.User, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
