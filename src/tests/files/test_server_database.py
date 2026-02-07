@@ -207,6 +207,35 @@ def test_user_in_db(users, default_headers):
     assert resp.status_code == 200
     assert resp.json()["user_in_db"]
 
+# --------------------
+# /users/info/id
+# --------------------
+
+def test_get_user_by_id_success(users):
+    """
+    Проверяем получение пользователя по id
+    """
+    user_id = users["user1"].id
+    resp = client.get(f"/users/info/id?user_id={user_id}")
+    assert resp.status_code == 200
+
+    data = resp.json()["user"]
+    assert data["id"] == user_id
+    assert data["username"] == users["user1"].username
+    assert data["avatar_url"] is None
+    assert "created_at" in data
+    assert "last_seen" in data
+
+
+def test_get_user_by_id_not_found():
+    """
+    Проверяем, что при несуществующем id возвращается 404
+    """
+    fake_id = "00000000-0000-0000-0000-000000000000"
+    resp = client.get(f"/users/info/id?user_id={fake_id}")
+    assert resp.status_code == 404
+    assert resp.json()["detail"] == "User not found"
+
 
 # --------------------
 # /messages
