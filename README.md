@@ -62,9 +62,9 @@ docker run -d `
 <div align="center">
 
 
-Ошибки от пользователей: DATABASE_MESSENGER/questions_from_id_user
+Ошибки от пользователей: **DATABASE_MESSENGER/questions_from_id_user**
 
-Логи: /src/core/logs/ (all.log, errors.log)
+Логи: **/src/core/logs/ (all.log, errors.log)**
 
 
 **Разработано [Ogle](https://github.com/Rima7856), [Mathew](https://github.com/matvejg23854-afk)** 👩‍💻
