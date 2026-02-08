@@ -17,7 +17,7 @@ logger = setup_logger()
 
 create_tables()
 
-app = FastAPI(title="ORMATURA messenger API")
+app = FastAPI(title="Ormatura API")
 
 
 app.include_router(identified_router.router)
