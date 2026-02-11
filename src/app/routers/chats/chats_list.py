@@ -6,7 +6,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 # from jose import jwt, JWTError
 
-from src.app import schemas
+from src.app.routers.chats.templates.schemas import ChatsResponse
 from src.app.databases.dependencies import get_db
 from src.app.routers.jwt.user import get_current_user
 from sqlalchemy import or_
@@ -50,7 +50,7 @@ def get_user_dialogs(db, user_id):
     return interlocutors
 
 
-@router.get("/", response_model=schemas.ChatsResponse)
+@router.get("/", response_model=ChatsResponse)
 def chats_endpoint(credentials: HTTPAuthorizationCredentials = Depends(security),
                    db: Session = Depends(get_db)):
     user = get_current_user(credentials, db)

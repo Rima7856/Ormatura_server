@@ -7,7 +7,8 @@ from src.app.databases.dependencies import get_db
 from src.app.databases.database import SessionLocal
 from src.app.databases.models import User
 from src.app.routers.auth.hashing_pass import pwd_context
-from src.app.schemas import UserRegister, UserResponse
+from src.app.schemas import UserResponse
+from src.app.routers.auth.templates.schemas import UserRegister
 from src.settings import settings
 
 # from datetime import datetime

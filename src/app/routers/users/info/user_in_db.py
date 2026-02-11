@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Header, HTTPException, status
-from src.app.schemas import PhoneStr, UserInDBbyPhone
+from src.app.routers.users.templates.schemas import UserInDBbyPhone
+from src.app.schemas import PhoneStr
 from src.app.routers.users.user_list import (Session,
                                              Depends,
                                              get_db,

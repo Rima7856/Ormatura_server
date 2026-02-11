@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException  # , Header
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
-from src.app import schemas
+from src.app.routers.messages.templates.schemas import MessageResponse, MessageCreate
 from src.app.databases import models
 from src.app.databases.dependencies import get_db
 
@@ -20,9 +20,9 @@ logger.info('Router starting')
 security = HTTPBearer()
 
 
-@router.post("/", response_model=schemas.MessageResponse)
+@router.post("/", response_model=MessageResponse)
 def send_message(
-    message: schemas.MessageCreate,
+    message: MessageCreate,
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
 ):

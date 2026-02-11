@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from src.app.schemas import UserInfoResponse
+from src.app.routers.users.templates.schemas import UserInfoResponse
 from src.app.routers.users.user_list import (Session,
                                              Depends,
                                              get_db,

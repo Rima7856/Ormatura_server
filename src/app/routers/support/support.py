@@ -1,6 +1,6 @@
 import logging
 
-from src.app.schemas import Support
+from src.app.routers.support.templates.shemas import Support
 from fastapi import APIRouter, HTTPException, Header
 from datetime import datetime
 from src.settings import settings

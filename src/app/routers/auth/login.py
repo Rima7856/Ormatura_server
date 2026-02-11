@@ -1,4 +1,3 @@
-# app/routers/auth_server.py
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -7,7 +6,7 @@ from sqlalchemy.orm import Session
 from jose import jwt
 from datetime import datetime, timedelta
 
-from src.app.schemas import UserCreate, UserResponseLogin
+from src.app.routers.auth.templates.schemas import UserCreate, UserResponseLogin
 from src.app.databases.models import User
 from src.app.databases.dependencies import get_db
 from src.app.routers.auth.hashing_pass import pwd_context

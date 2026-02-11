@@ -1,5 +1,5 @@
 from fastapi import APIRouter  # , Depends
-from src.app.routers.auth.auth_server import router as auth_server_router
+from src.app.routers.auth.login import router as auth_server_router
 from src.app.routers.auth.registration import router as registration_router
 # from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 

@@ -3,7 +3,7 @@ import logging
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from src.app.schemas import UserListResponse
+from src.app.routers.users.templates.schemas import UserListResponse
 from src.app.databases import models
 from src.app.databases.dependencies import get_db
 

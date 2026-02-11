@@ -5,7 +5,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Depends, HTTPException, status
 
 import logging
-from src.app.routers.auth.auth_server import SECRET_KEY_FOR_TOKEN, ALGORITHM
+from src.app.routers.auth.login import SECRET_KEY_FOR_TOKEN, ALGORITHM
 from src.app.databases import models
 from src.app.databases.dependencies import get_db
 

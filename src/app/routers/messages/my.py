@@ -3,7 +3,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from sqlalchemy import or_, select
 
-from src.app import schemas
+from src.app.routers.messages.templates.schemas import MessageResponse
 from src.app.routers.jwt.user import get_current_user
 from src.app.databases import models
 from src.app.databases.dependencies import get_db
@@ -32,7 +32,7 @@ def get_my_messages(
     return db.scalars(stmt).all()
 
 
-@router.get("/my", response_model=dict[str, list[schemas.MessageResponse]])
+@router.get("/my", response_model=dict[str, list[MessageResponse]])
 def my_messages_endpoint(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
