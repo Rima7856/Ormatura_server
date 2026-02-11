@@ -8,7 +8,7 @@ from src.app.routers.identify import identified_router
 from src.app.routers.users.users import users_router
 from src.app.routers.chats.chats import chats_router
 from src.app.routers.support import support
-from src.app.routers.auth import auth_server
+from src.app.routers.auth.auth import auth_router
 from src.app.routers.messages.messages import messages_router
 from src.app.routers.settings.settings import settings_router
 from src.app.routers.none.none import none_router
@@ -21,7 +21,7 @@ app = FastAPI(title="Ormatura API")
 
 
 app.include_router(identified_router.router)
-app.include_router(auth_server.router)
+app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(messages_router)
 app.include_router(chats_router)
