@@ -1,5 +1,5 @@
-from pydantic import BaseModel, ConfigDict
-from datetime import datetime
+from pydantic import BaseModel, ConfigDict, field_validator
+from datetime import datetime, UTC
 
 
 class MessageBase(BaseModel):
@@ -15,5 +15,14 @@ class MessageResponse(MessageBase):
     sender_id: str
     receiver_id: str
     timestamp: datetime
+
+    @field_validator("timestamp", mode="after")
+    @classmethod
+    def ensure_utc(cls, v: datetime) -> datetime:
+        # Если часовой пояс потерялся при чтении из SQLite, добавляем его
+        if v.tzinfo is None:
+            return v.replace(tzinfo=UTC)
+        return v
+
 
     model_config = ConfigDict(from_attributes=True)

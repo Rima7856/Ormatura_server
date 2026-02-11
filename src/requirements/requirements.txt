@@ -9,6 +9,7 @@ sqlalchemy==2.0.23
 
 # --- Авторизация, JWT, пароли ---
 python-jose==3.3.0
+pyjwt[crypto]
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.6  # нужно для загрузки форм/файлов
 

@@ -10,5 +10,5 @@ auth_router = APIRouter(prefix="/auth", tags=["Auth"],
                         )
 
 # Подключаем части
-auth_router.include_router(auth_server_router)
 auth_router.include_router(registration_router)
+auth_router.include_router(auth_server_router)

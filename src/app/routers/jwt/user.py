@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from jose import jwt, JWTError
+import jwt
 from sqlalchemy import select
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Depends, HTTPException, status
@@ -43,7 +43,7 @@ def get_current_user(
 
         return user
 
-    except JWTError as e:
+    except jwt.PyJWTError as e:
         logger.error(f"Invalid token: {e}")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

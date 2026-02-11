@@ -36,7 +36,7 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
         # Хеширует пароль
         hashed_password = pwd_context.hash(password)
         logger.info("✅ Пароль захэширован")
-        # created_at = datetime.utcnow()
+        # created_at = datetime.now(UTC)
         # Создает пользователя
         db_user = User(
             phone_number=phone_number,

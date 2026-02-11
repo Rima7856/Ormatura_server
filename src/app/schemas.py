@@ -1,7 +1,7 @@
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import Annotated  # , List
 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 
 PhoneStr = Annotated[
@@ -26,6 +26,14 @@ class UserResponse(UserBase):
     created_at: datetime
     last_seen: datetime
     avatar_url: str | None
+
+    # Применяем лечение SQLite сразу ко всем полям даты
+    @field_validator("created_at", "last_seen", mode="after")
+    @classmethod
+    def ensure_utc(cls, v: datetime) -> datetime:
+        if v.tzinfo is None:
+            return v.replace(tzinfo=UTC)
+        return v
     model_config = ConfigDict(from_attributes=True)
 
 

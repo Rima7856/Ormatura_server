@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 
 from src.app.routers.messages.conversation import router as conversation_router
-from src.app.routers.messages.messages_list import router as list_router
+from src.app.routers.messages.messages_send import router as list_router
 from src.app.routers.messages.my import router as my_router
 
 from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen

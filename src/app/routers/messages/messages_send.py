@@ -1,5 +1,5 @@
 import logging
-
+import datetime
 from fastapi import APIRouter, Depends, HTTPException  # , Header
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
@@ -43,4 +43,5 @@ def send_message(
     db.add(msg)
     db.commit()
     db.refresh(msg)
+    # msg.timestamp = msg.timestamp.replace(tzinfo=datetime.UTC)
     return msg
