@@ -12,6 +12,6 @@ logger.info('Endpoint starting')
 
 
 @router.get('/count', response_model=dict[str, int])
-def get_user_by_id(db: Session = Depends(get_db)):
+def get_count_users(db: Session = Depends(get_db)):
 
     return {'count_users': len(db.query(models.User).all())}
