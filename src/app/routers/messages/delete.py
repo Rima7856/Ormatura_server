@@ -28,7 +28,7 @@ def delete_message(
     if not msg:
         raise HTTPException(status_code=404, detail="Message not found")
 
-    if msg.sender_id != user.id:
+    if msg.sender_id != user.id and msg.receiver_id != user.id:
         raise HTTPException(status_code=403, detail="Not allowed to delete this message")
 
     db.delete(msg)
