@@ -24,5 +24,4 @@ class MessageResponse(MessageBase):
             return v.replace(tzinfo=UTC)
         return v
 
-
     model_config = ConfigDict(from_attributes=True)
