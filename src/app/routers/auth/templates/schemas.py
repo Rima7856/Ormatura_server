@@ -1,4 +1,4 @@
-from pydantic import BaseModel  # , Field, ConfigDict
+from pydantic import BaseModel, Field  # , Field, ConfigDict
 from src.app.schemas import UserBase, PhoneStr
 
 
@@ -8,7 +8,7 @@ class UserResponseLogin(BaseModel):
 
 
 class UserCreate(UserBase):
-    password: str
+    password: str = Field(..., min_length=1, max_length=100)
 
 
 class UserRegister(UserCreate):

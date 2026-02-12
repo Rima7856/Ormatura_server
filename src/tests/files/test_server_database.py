@@ -143,7 +143,7 @@ def test_login_wrong_username(default_headers):
 def test_login_wrong_password(default_headers):
     resp = client.post(
         "/auth/login",
-        json={"username": "string", "password": "wrong"},
+        json={"username": "string", "password": "wrong_"},
         headers=default_headers
     )
     assert resp.status_code == 401

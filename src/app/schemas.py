@@ -11,7 +11,7 @@ PhoneStr = Annotated[
 
 
 class UserBase(BaseModel):
-    username: str
+    username: str = Field(..., min_length=1, max_length=32)
 
 
 # class UserPhoneResponse(BaseModel):

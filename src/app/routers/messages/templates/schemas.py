@@ -1,9 +1,9 @@
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 from datetime import datetime, UTC
 
 
 class MessageBase(BaseModel):
-    content: str
+    content: str = Field(..., min_length=1, max_length=500)
 
 
 class MessageCreate(MessageBase):
