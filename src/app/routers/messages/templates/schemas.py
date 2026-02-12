@@ -3,7 +3,7 @@ from datetime import datetime, UTC
 
 
 class MessageBase(BaseModel):
-    content: str = Field(..., min_length=1)
+    content: str = Field(..., min_length=1, max_length=500)
 
 
 class MessageCreate(MessageBase):
