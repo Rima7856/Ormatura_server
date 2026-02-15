@@ -3,11 +3,7 @@ import logging
 from fastapi import APIRouter, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
-# from sqlalchemy.orm import Session
-#
-# from src.app.schemas import UserListResponse
-# from src.app.databases import models
-# from src.app.databases.dependencies import get_db
+from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 
 security = HTTPBearer()
 logger = logging.getLogger("ormatura")
@@ -18,10 +14,10 @@ router = APIRouter()
 
 
 @router.patch("/username")
-def change_username(credentials: HTTPAuthorizationCredentials = Depends(security)):
+def change_username(user = Depends(get_current_user_and_update_last_seen)):
     return {'data': 'none'}
 
 
 @router.patch("/password")
-def change_password(credentials: HTTPAuthorizationCredentials = Depends(security)):
+def change_password(user = Depends(get_current_user_and_update_last_seen)):
     return {'data': 'none'}

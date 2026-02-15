@@ -297,7 +297,7 @@ def test_my_messages(tokens):
     }
 
     resp = client.get(
-        "/messages/my",
+        "/messages/conversation/my",
         headers=headers)
 
     assert resp.status_code == 200
@@ -310,7 +310,7 @@ def test_my_messages_invalid_token(users, tokens):
     }
 
     resp = client.get(
-        "/messages/my",
+        "/messages/conversation/my",
         headers=headers)
 
     assert resp.status_code == 401
@@ -329,7 +329,7 @@ def test_last_seen_updated_after_authorized_request(users, tokens):
     time.sleep(1)
 
     # любой авторизованный запрос
-    resp_messages = client.get("/messages/my", headers=headers)
+    resp_messages = client.get("/messages/conversation/my", headers=headers)
     assert resp_messages.status_code == 200
 
     resp_me_2 = client.get("/settings/me", headers=headers)
@@ -378,8 +378,18 @@ def test_conversation_user_not_found(users, tokens):
         f"/messages/conversation/{users['user2'].id}1",
         headers=headers)
 
+    assert resp.status_code == 422
+    data = resp.json()
+    assert "detail" in data
+    assert isinstance(data["detail"], list)
+    assert data["detail"][0]["loc"] == ["path", "other_user_id"]
+    assert data["detail"][0]["type"] == "uuid_parsing"
+    resp = client.get(
+        f"/messages/conversation/{users['user2'].id[:-6]}123456",
+        headers=headers)
     assert resp.status_code == 404
     assert resp.json()["detail"] == "User not found"
+
 
 
 def test_third_user_cannot_see_others_messages(default_headers, users, tokens):
@@ -404,7 +414,7 @@ def test_third_user_cannot_see_others_messages(default_headers, users, tokens):
     headers3 = {"Authorization": f"Bearer {token3}"}
 
     # Пытаемся получить сообщения user1
-    resp_my = client.get("/messages/my", headers=headers3)
+    resp_my = client.get("/messages/conversation/my", headers=headers3)
     assert resp_my.status_code == 200
     assert len(resp_my.json()["data"]) == 0  # ничего не должно быть
 

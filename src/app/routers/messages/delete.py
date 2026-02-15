@@ -1,9 +1,9 @@
+from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 from fastapi import Depends, HTTPException, APIRouter  # , Header
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPBearer
 from sqlalchemy.orm import Session
 
 from src.app.routers.messages.templates.schemas import MessageResponse
-from src.app.routers.jwt.user import get_current_user
 from src.app.databases import models
 from src.app.databases.dependencies import get_db
 
@@ -15,10 +15,9 @@ security = HTTPBearer()
 @router.delete("/{message_id}", response_model=MessageResponse)
 def delete_message(
     message_id: str,
-    credentials: HTTPAuthorizationCredentials = Depends(security),
+    user = Depends(get_current_user_and_update_last_seen),
     db: Session = Depends(get_db)
 ):
-    user = get_current_user(credentials, db)
 
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")

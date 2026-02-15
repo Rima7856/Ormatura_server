@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException  # , Header
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
+from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 from src.app.routers.messages.templates.schemas import MessageResponse, MessageCreate
 from src.app.databases import models
 from src.app.databases.dependencies import get_db
@@ -23,11 +24,9 @@ security = HTTPBearer()
 @router.post("/", response_model=MessageResponse)
 def send_message(
     message: MessageCreate,
-    credentials: HTTPAuthorizationCredentials = Depends(security),
+    user = Depends(get_current_user_and_update_last_seen),
     db: Session = Depends(get_db)
 ):
-    user = get_current_user(credentials, db)
-
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
 

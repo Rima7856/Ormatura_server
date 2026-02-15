@@ -1,12 +1,10 @@
 from src.app.routers.users.user_list import logger
 from src.app.schemas import UserResponse
-from src.app.routers.jwt.user import get_current_user
-from src.app.databases.dependencies import get_db
+from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 from src.app.routers.settings.me.patch_credentials import router as patch_router
 
-from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPBearer
 
 
 logger.info('Endpoint starting')
@@ -15,10 +13,7 @@ settings_me = APIRouter(prefix="/me")
 
 
 @settings_me.get('/', response_model=UserResponse)
-def info_me(credentials: HTTPAuthorizationCredentials = Depends(security),
-            db: Session = Depends(get_db)):
-    user = get_current_user(credentials, db)
-
+def info_me(user = Depends(get_current_user_and_update_last_seen)):
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
 

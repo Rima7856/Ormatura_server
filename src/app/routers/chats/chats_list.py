@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from src.app.routers.chats.templates.schemas import ChatsResponse
 from src.app.databases.dependencies import get_db
-from src.app.routers.jwt.user import get_current_user
+from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 from sqlalchemy import or_
 from src.app.databases.models import Message, User
 
@@ -51,10 +51,8 @@ def get_user_dialogs(db, user_id):
 
 
 @router.get("/", response_model=ChatsResponse)
-def chats_endpoint(credentials: HTTPAuthorizationCredentials = Depends(security),
+def chats_endpoint(user = Depends(get_current_user_and_update_last_seen),
                    db: Session = Depends(get_db)):
-    user = get_current_user(credentials, db)
-
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
 
