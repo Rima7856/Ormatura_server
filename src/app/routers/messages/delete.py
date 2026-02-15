@@ -8,7 +8,7 @@ from src.app.databases import models
 from src.app.databases.dependencies import get_db
 
 
-router = APIRouter(prefix="/delete")
+router = APIRouter()
 security = HTTPBearer()
 
 
