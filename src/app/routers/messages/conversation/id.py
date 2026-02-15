@@ -1,7 +1,7 @@
 import logging
 import uuid
 
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import HTTPBearer
 from fastapi import Depends, HTTPException, APIRouter  # , Header
 from sqlalchemy.orm import Session
 from sqlalchemy import or_, select
@@ -47,7 +47,7 @@ def get_conversation(
 @router.get("/{other_user_id}", response_model=dict[str, list[MessageResponse]])
 def conversation_endpoint(
     other_user_id: uuid.UUID,
-    user = Depends(get_current_user_and_update_last_seen),
+    user=Depends(get_current_user_and_update_last_seen),
     db: Session = Depends(get_db)
 ):
     return {"data": get_conversation(other_user_id, user, db)}

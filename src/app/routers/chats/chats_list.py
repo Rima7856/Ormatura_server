@@ -2,7 +2,7 @@ import logging
 # from typing import Dict
 
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPBearer
 from sqlalchemy.orm import Session
 # from jose import jwt, JWTError
 
@@ -51,8 +51,9 @@ def get_user_dialogs(db, user_id):
 
 
 @router.get("/", response_model=ChatsResponse)
-def chats_endpoint(user = Depends(get_current_user_and_update_last_seen),
-                   db: Session = Depends(get_db)):
+def chats_endpoint(user=Depends(get_current_user_and_update_last_seen),
+                   db: Session = Depends(get_db)
+                   ):
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")
 

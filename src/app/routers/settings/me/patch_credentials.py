@@ -1,7 +1,7 @@
 import logging
 
 from fastapi import APIRouter, Depends
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPBearer
 
 from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
 
@@ -14,10 +14,12 @@ router = APIRouter()
 
 
 @router.patch("/username")
-def change_username(user = Depends(get_current_user_and_update_last_seen)):
+def change_username(user=Depends(get_current_user_and_update_last_seen)
+                    ):
     return {'data': 'none'}
 
 
 @router.patch("/password")
-def change_password(user = Depends(get_current_user_and_update_last_seen)):
+def change_password(user=Depends(get_current_user_and_update_last_seen)
+                    ):
     return {'data': 'none'}

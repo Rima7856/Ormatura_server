@@ -1,5 +1,5 @@
 from fastapi import Depends, HTTPException, APIRouter  # , Header
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPBearer
 from sqlalchemy.orm import Session
 from sqlalchemy import or_, select
 
@@ -33,7 +33,7 @@ def get_my_messages(
 
 @router.get("/my", response_model=dict[str, list[MessageResponse]])
 def my_messages_endpoint(
-    user = Depends(get_current_user_and_update_last_seen),
+    user=Depends(get_current_user_and_update_last_seen),
     db: Session = Depends(get_db)
 ):
 

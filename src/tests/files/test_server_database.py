@@ -391,7 +391,6 @@ def test_conversation_user_not_found(users, tokens):
     assert resp.json()["detail"] == "User not found"
 
 
-
 def test_third_user_cannot_see_others_messages(default_headers, users, tokens):
     # Регистрируем третьего пользователя
     json_post3 = {

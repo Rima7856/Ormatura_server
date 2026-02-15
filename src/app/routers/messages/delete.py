@@ -15,7 +15,7 @@ security = HTTPBearer()
 @router.delete("/{message_id}", response_model=MessageResponse)
 def delete_message(
     message_id: str,
-    user = Depends(get_current_user_and_update_last_seen),
+    user=Depends(get_current_user_and_update_last_seen),
     db: Session = Depends(get_db)
 ):
 
