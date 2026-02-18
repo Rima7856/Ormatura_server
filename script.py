@@ -1,31 +1,56 @@
-from src.app.routers.auth.hashing_pass import pwd_context
 import sqlite3
-import random
-import string
 
-db_path = "DATABASE_MESSENGER/messenger.db"
-user_id = input()
+DB_PATH = "DATABASE_MESSENGER/messenger.db"
 
 
-def generate_random_word(length=12):
-    characters = string.ascii_letters + string.digits + string.punctuation
-    random_string = ''.join(random.choice(characters) for i in range(length))
-    return random_string
+def get_users(cursor):
+    cursor.execute("SELECT id, username, phone_number FROM users")
+    return cursor.fetchall()
 
 
-new_password = generate_random_word(10)
-print(new_password)
-new_hash = pwd_context.hash(new_password)
+def update_username(cursor, user_id, new_username):
+    cursor.execute(
+        "UPDATE users SET username = ? WHERE id = ?",
+        (new_username, user_id)
+    )
 
-conn = sqlite3.connect(db_path)
-cur = conn.cursor()
 
-cur.execute(
-    "UPDATE users SET hashed_password = ? WHERE id = ?",
-    (new_hash, user_id)
-)
+def main():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
 
-conn.commit()
-conn.close()
+    users = get_users(cursor)
 
-print("Пароль сброшен")
+    if not users:
+        print("Пользователей нет.")
+        return
+
+    print("\nСписок пользователей:\n")
+    for i, user in enumerate(users, start=1):
+        print(f"{i}. ID: {user[0]} | Username: {user[1]} | Phone: {user[2]}")
+
+    try:
+        choice = int(input("\nВыбери номер пользователя: "))
+        selected_user = users[choice - 1]
+    except (ValueError, IndexError):
+        print("Неверный выбор.")
+        return
+
+    new_username = input("Введи новый username: ").strip()
+
+    if not new_username:
+        print("Username не может быть пустым.")
+        return
+
+    try:
+        update_username(cursor, selected_user[0], new_username)
+        conn.commit()
+        print("Username обновлён.")
+    except sqlite3.IntegrityError:
+        print("Ошибка: такой username уже существует.")
+
+    conn.close()
+
+
+if __name__ == "__main__":
+    main()
