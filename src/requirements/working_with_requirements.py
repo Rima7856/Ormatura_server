@@ -1,14 +1,11 @@
-# cd src/requirements/
-# python working_with_requirements.py {name_framework}
-# cd .. & cd ..
-
+from pathlib import Path
 import sys
 import subprocess
 import requests
 import re
-from pathlib import Path
 
-REQ_FILE = Path("requirements.txt")
+# Файл requirements.txt в той же папке, где лежит скрипт
+REQ_FILE = Path(__file__).resolve().parent / "requirements.txt"
 
 
 def parse_package(pkg: str):
@@ -30,16 +27,12 @@ def fetch_description(package: str) -> str:
 
 
 def install_package(pkg: str):
-    subprocess.run(
-        [sys.executable, "-m", "pip", "install", pkg],
-        check=True
-    )
+    subprocess.run([sys.executable, "-m", "pip", "install", pkg], check=True)
 
 
 def already_in_requirements(pkg_name: str) -> bool:
     if not REQ_FILE.exists():
         return False
-
     for line in REQ_FILE.read_text().splitlines():
         if line.strip().startswith(pkg_name):
             return True
@@ -51,26 +44,75 @@ def add_to_requirements(pkg: str, description: str):
         f.write(f"\n{pkg}  # {description}\n")
 
 
-def main():
-    if len(sys.argv) != 2:
-        print("Использование: python working_with_requirements.py <package>[==version]")
-        sys.exit(1)
-
-    pkg = sys.argv[1]
-    name, _ = parse_package(pkg)
-
-    print(f"📦 Installing {pkg}...")
-    install_package(pkg)
-
-    if already_in_requirements(name):
-        print("⚠ Уже есть в requirements.txt")
+def list_requirements():
+    print("\n📜 Текущие пакеты в requirements.txt:")
+    if not REQ_FILE.exists():
+        print("  (файл не найден)")
         return
 
-    desc = fetch_description(name)
-    add_to_requirements(pkg, desc)
+    lines = [line for line in REQ_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not lines:
+        print("  (файл пуст)")
+        return
+    list_requirement = []
+    i = 1
+    for line in lines:
+        if line.startswith("#"):
+            continue
+        if '#' in line:
+            line = line.split('#')[0].strip()
+        list_requirement.append((str(i), line))
+        i += 1
+    print(*map(lambda x: '. '.join(x), list_requirement), sep="\n")
 
-    print("✅ Добавлено в requirements.txt")
+
+def menu():
+    print("Используется файл:", REQ_FILE.resolve())
+    print("🚀 Менеджер requirements")
+    while True:
+        print("\nМеню:")
+        print("  1️⃣  Установить пакет и добавить в requirements")
+        print("  2️⃣  Показать текущие пакеты")
+        print("  3️⃣  Выход")
+
+        choice = input("Выберите действие (1/2/3): ").strip()
+
+        if choice == "1":
+            pkg = input("Введите имя пакета (с версией или без): ").strip()
+            if not pkg:
+                print("⚠ Пустой ввод, попробуйте снова.")
+                continue
+
+            try:
+                name, _ = parse_package(pkg)
+            except ValueError:
+                print("❌ Некорректное имя пакета.")
+                continue
+
+            print(f"📦 Устанавливаем {pkg}...")
+            try:
+                install_package(pkg)
+            except subprocess.CalledProcessError:
+                print("❌ Ошибка при установке пакета.")
+                continue
+
+            if already_in_requirements(name):
+                print("⚠ Пакет уже есть в requirements.txt")
+                continue
+
+            desc = fetch_description(name)
+            add_to_requirements(pkg, desc)
+            print(f"✅ {pkg} добавлен в requirements.txt")
+
+        elif choice == "2":
+            list_requirements()
+
+        elif choice == "3":
+            print("👋 Выход.")
+            break
+
+        else:
+            print("❌ Неверный выбор, попробуйте снова.")
 
 
-if __name__ == "__main__":
-    main()
+menu()

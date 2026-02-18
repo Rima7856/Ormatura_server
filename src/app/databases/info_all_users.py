@@ -1,6 +1,6 @@
 from src.app.databases.database import SessionLocal
 from src.app.databases.models import User
-from zoneinfo import ZoneInfo
+# from zoneinfo import ZoneInfo
 import logging
 
 logger = logging.getLogger("ormatura")
@@ -11,7 +11,7 @@ def get_all_users():
     db = SessionLocal()
     try:
         users = db.query(User).all()
-        logger.info(f"Получено {len(users)} пользователей из базы")
+        print(f"Получено {len(users)} пользователей из базы")
         return users
     except Exception:
         logger.exception("Ошибка при получении пользователей")
@@ -23,11 +23,13 @@ def get_all_users():
 # Использование
 users = get_all_users()
 for user in users:
-    logger.info(
-        f"ID: {user.id}, "
-        f"Phone: {user.phone_number[:2] + len(user.phone_number[2:]) * '*'}, "
-        f"Username: {user.username}, "
-        f"Password hash length: {len(user.hashed_password)}, "
-        f"Created (Moscow): {user.created_at.replace(tzinfo=ZoneInfo('UTC')).astimezone(ZoneInfo('Europe/Moscow'))}, "
-        f"UTC: {user.created_at}"
+    print(
+        f"ID: {user.id}, ",
+        '',
+        f"Phone: {user.phone_number[:2] + len(user.phone_number[2:]) * '*'}, ",
+        f"Username: {user.username}, ",
+        f"Password hash length: {len(user.hashed_password)}, ",
+        f"Created (Moscow): {user.created_at}, ",
+        f"UTC: {user.created_at}", sep='\n'
     )
+    print()

@@ -1,7 +1,7 @@
 from src.app.routers.users.user_list import logger
 from src.app.schemas import UserResponse
 from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
-from src.app.routers.settings.me.patch_credentials import router as patch_router
+from src.app.routers.settings.me.patch.patch_credentials import router as patch_router
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPBearer

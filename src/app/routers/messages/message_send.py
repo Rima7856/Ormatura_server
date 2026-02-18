@@ -31,7 +31,7 @@ def send_message(
         raise HTTPException(status_code=404, detail="Receiver not found")
 
     msg = models.Message(
-        content=message.content,
+        content=message.content.strip(),
         sender_id=user.id,
         receiver_id=message.receiver_id
     )
