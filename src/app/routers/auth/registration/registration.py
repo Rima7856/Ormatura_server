@@ -28,7 +28,7 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
             return 409, "Пользователь с таким телефоном уже существует", None
 
         # Проверяет уникальность username
-        existing_username = db.query(User).filter(User.username == username).first()
+        existing_username = db.query(User).filter(User.username.lower() == username.lower()).first()
         if existing_username:
             return 409, "Этот username уже занят", None
         # id_messenger = create_id_f()
