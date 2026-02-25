@@ -1,11 +1,11 @@
 from pydantic import BaseModel
-from typing import Annotated
+from src.app.schemas import UsernameStr, PasswordStr
+# from typing import Annotated
+
 
 class ChangePassword(BaseModel):
-    old_password: Annotated[str, ]
-    new_password: Annotated[str, ]
+    password: PasswordStr
 
 
-class ChangeUsername(BaseModel):
-    username: Annotated[str, ]
-
+# class ChangeUsernameResponse(BaseModel):
+#     username: UsernameStr

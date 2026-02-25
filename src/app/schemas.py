@@ -8,15 +8,20 @@ PhoneStr = Annotated[
     str,
     Field(pattern=r"^\+\d{10,15}$", min_length=11, max_length=16)
 ]
-
+UsernameStr = Annotated[
+    str,
+    Field(..., min_length=3, max_length=32, pattern=r"^[a-zA-Z0-9_]+$")
+]
+PasswordStr = Annotated[
+    str,
+    Field(..., min_length=3, max_length=32)]
 
 class UserBase(BaseModel):
-    username: str = Field(
-        ...,
-        min_length=3,
-        max_length=32,
-        pattern=r"^[a-zA-Z0-9_]+$"
-    )
+    username: UsernameStr
+
+
+class UserCreate(UserBase):
+    password: PasswordStr
 
 
 # class UserPhoneResponse(BaseModel):

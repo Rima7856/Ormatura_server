@@ -1,7 +1,8 @@
 from src.app.routers.users.user_list import logger
 from src.app.schemas import UserResponse
 from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
-from src.app.routers.settings.me.patch.patch_credentials import router as patch_router
+from src.app.routers.settings.me.patch.username import router as patch_username_router
+from src.app.routers.settings.me.patch.password import router as patch_password_router
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPBearer
@@ -21,4 +22,5 @@ def info_me(user=Depends(get_current_user_and_update_last_seen)
     return user
 
 
-settings_me.include_router(patch_router)
+settings_me.include_router(patch_username_router)
+settings_me.include_router(patch_password_router)

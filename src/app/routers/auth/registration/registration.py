@@ -2,6 +2,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Header
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 
 from src.app.databases.dependencies import get_db
 from src.app.databases.database import SessionLocal
@@ -27,8 +28,10 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
         if existing_phone_user:
             return 409, "Пользователь с таким телефоном уже существует", None
 
-        # Проверяет уникальность username
-        existing_username = db.query(User).filter(User.username.lower() == username.lower()).first()
+        existing_username = db.query(User).filter(
+            func.lower(User.username) == username.lower()
+        ).first()
+
         if existing_username:
             return 409, "Этот username уже занят", None
         # id_messenger = create_id_f()

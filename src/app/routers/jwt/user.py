@@ -18,20 +18,20 @@ def get_current_user(
         credentials: HTTPAuthorizationCredentials = Depends(security),
         db: Session = Depends(get_db)
 ):
-    token = credentials.credentials  # Извлекаем токен из "Bearer <token>"
+    token = credentials.credentials
 
     try:
         payload = jwt.decode(token, SECRET_KEY_FOR_TOKEN, algorithms=[ALGORITHM])
-        username = payload.get("sub")
+        user_id_str: str = payload.get("sub")
 
-        if not username:
+        if not user_id_str:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid credentials",
                 headers={"WWW-Authenticate": "Bearer"}
             )
 
-        stmt = select(models.User).where(models.User.username == username)
+        stmt = select(models.User).where(models.User.id == user_id_str)
         user = db.scalar(stmt)
 
         if not user:
@@ -43,8 +43,8 @@ def get_current_user(
 
         return user
 
-    except jwt.PyJWTError as e:
-        logger.error(f"Invalid token: {e}")
+    except (jwt.PyJWTError, ValueError) as e:
+        logger.error(f"Invalid token or payload: {e}")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token",

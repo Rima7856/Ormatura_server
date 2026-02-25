@@ -6,7 +6,8 @@ from sqlalchemy.orm import Session
 import jwt
 from datetime import datetime, timedelta, UTC
 
-from src.app.routers.auth.templates.schemas import UserCreate, UserResponseLogin
+from src.app.routers.auth.templates.schemas import UserResponseLogin
+from src.app.schemas import UserCreate
 from src.app.databases.models import User
 from src.app.databases.dependencies import get_db
 from src.app.routers.auth.hashing_pass import pwd_context
@@ -37,5 +38,5 @@ def login(user: UserCreate, db: Session = Depends(get_db)):
     if not db_user or not pwd_context.verify(user.password, db_user.hashed_password):
         raise HTTPException(status_code=401, detail="Неверный логин или пароль")
 
-    token = create_access_token({"sub": db_user.username})
+    token = create_access_token({"sub": db_user.id})
     return {"access_token": token, "token_type": "bearer"}
