@@ -8,7 +8,7 @@ class UserResponseLogin(BaseModel):
 
 
 class UserCreate(UserBase):
-    password: str = Field(..., min_length=1, max_length=32)
+    password: str = Field(..., min_length=3, max_length=32)
 
 
 class UserRegister(UserCreate):
