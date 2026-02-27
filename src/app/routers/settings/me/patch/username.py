@@ -5,7 +5,7 @@ from fastapi.security import HTTPBearer
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
-from src.app.schemas import UserBase, UsernameStr
+from src.app.schemas import UserBase  # , UsernameStr
 # from src.app.routers.settings.templates.schemas import ChangeUsernameResponse
 # from src.app.databases.models import User
 from src.app.routers.jwt.last_seen import get_current_user_and_update_last_seen
@@ -39,8 +39,6 @@ def change_username(new_user: UserBase,
 
     status, error = update_username(user, new_username, db)
     if not status:
-        raise HTTPException(status_code = 400, detail = error)
+        raise HTTPException(status_code=400, detail=error)
 
     return UserBase(username=new_username)
-
-

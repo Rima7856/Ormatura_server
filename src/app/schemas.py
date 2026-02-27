@@ -14,7 +14,8 @@ UsernameStr = Annotated[
 ]
 PasswordStr = Annotated[
     str,
-    Field(..., min_length=3, max_length=32)]
+    Field(..., min_length=3, max_length=32, pattern=r"^\S+$")]
+
 
 class UserBase(BaseModel):
     username: UsernameStr

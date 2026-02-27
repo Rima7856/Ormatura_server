@@ -35,16 +35,20 @@ def update_password(user, new_password: str, db: Session = Depends(get_db)):
         return False, e
 
 
-
 @router.patch("/password")
 def change_password(new_user: ChangePassword,
                     user=Depends(get_current_user_and_update_last_seen),
                     db: Session = Depends(get_db)):
-    new_password = new_user.password
+
+    old_password = new_user.old_password.strip()
+    new_password = new_user.new_password.strip()
+
+    if not pwd_context.verify(old_password, user.hashed_password):
+        raise HTTPException(status_code=401, detail="Неверный старый пароль")
 
     status, error = update_password(user, new_password, db)
 
     if not status:
-        raise HTTPException(status_code = 400, detail = error)
+        raise HTTPException(status_code=400, detail=error)
 
     return {'data': error}
