@@ -7,6 +7,5 @@ class ChangePassword(BaseModel):
     old_password: PasswordStr
     new_password: PasswordStr
 
-
 # class ChangeUsernameResponse(BaseModel):
 #     username: UsernameStr
