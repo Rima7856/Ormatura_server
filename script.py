@@ -1,56 +1,25 @@
-import sqlite3
+from passlib.context import CryptContext
+from sqlalchemy.orm import Session
+from src.app.databases.database import engine  # путь к твоему engine/SessionLocal
+from src.app.databases.models import User  # путь к твоей модели User
 
-DB_PATH = "DATABASE_MESSENGER/messenger.db"
+USER_ID = "dcc742e9-803c-4f55-ae6e-08c2a0d8ed66"
+NEW_PASSWORD = "password"
 
+# Настройка PassLib (bcrypt или тот же алгоритм, что у тебя в проекте)
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+hashed_password = pwd_context.hash(NEW_PASSWORD)
 
-def get_users(cursor):
-    cursor.execute("SELECT id, username, phone_number FROM users")
-    return cursor.fetchall()
+# Создаем сессию
+session: Session = engine
 
-
-def update_username(cursor, user_id, new_username):
-    cursor.execute(
-        "UPDATE users SET username = ? WHERE id = ?",
-        (new_username, user_id)
-    )
-
-
-def main():
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-
-    users = get_users(cursor)
-
-    if not users:
-        print("Пользователей нет.")
-        return
-
-    print("\nСписок пользователей:\n")
-    for i, user in enumerate(users, start=1):
-        print(f"{i}. ID: {user[0]} | Username: {user[1]} | Phone: {user[2]}")
-
-    try:
-        choice = int(input("\nВыбери номер пользователя: "))
-        selected_user = users[choice - 1]
-    except (ValueError, IndexError):
-        print("Неверный выбор.")
-        return
-
-    new_username = input("Введи новый username: ").strip()
-
-    if not new_username:
-        print("Username не может быть пустым.")
-        return
-
-    try:
-        update_username(cursor, selected_user[0], new_username)
-        conn.commit()
-        print("Username обновлён.")
-    except sqlite3.IntegrityError:
-        print("Ошибка: такой username уже существует.")
-
-    conn.close()
-
-
-if __name__ == "__main__":
-    main()
+try:
+    user = session.query(User).filter(User.id == USER_ID).first()
+    if not user:
+        print(f"Пользователь с id {USER_ID} не найден")
+    else:
+        user.hashed_password = hashed_password
+        session.commit()
+        print(f"Пароль для пользователя {user.username} успешно изменён")
+finally:
+    session.close()
