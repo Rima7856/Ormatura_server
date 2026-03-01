@@ -26,7 +26,10 @@ def user_in_db(db: Session = Depends(get_db),
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid phone number format. Required format: begins with '+' and contains 10-15 digits."
         )
-    list_all_user_indefications = db.query(models.User.phone_number).all()
-    if_user_in_bd = any(u[0] == phone_number_user for u in list_all_user_indefications)
+    users = db.query(models.User.id, models.User.phone_number).all()
 
-    return UserInDBbyPhone(user_in_db=if_user_in_bd)
+    user_id = next((u[0] for u in users if u[1] == phone_number_user), None)
+
+    if_user_in_bd = user_id is not None
+
+    return UserInDBbyPhone(user_in_db=if_user_in_bd, id=user_id)
