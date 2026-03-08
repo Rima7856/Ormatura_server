@@ -36,3 +36,4 @@ logs/
 logs_test/
 # Development files
 *.dev
+Ormatura_server.code-workspace
