@@ -20,9 +20,9 @@ router = APIRouter()
 SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = settings.SECRET_KEY_FOR_TG_BOT, settings.SECRET_KEY_FOR_TOKEN
 
 
-def register_user(db: SessionLocal, phone_number: str, username: str, password: str) -> tuple[int, str, any]:
+def register_user(db: SessionLocal, phone_number: str,  # type: ignore
+                  username: str, password: str) -> tuple[int, str, any]:
     try:
-        # Проверяет уникальность Telegram ID
         existing_phone_user = db.query(User).filter(User.phone_number == phone_number).first()
 
         if existing_phone_user:
@@ -34,12 +34,11 @@ def register_user(db: SessionLocal, phone_number: str, username: str, password: 
 
         if existing_username:
             return 409, "Этот username уже занят", None
-        # id_messenger = create_id_f()
 
-        # Хеширует пароль
         hashed_password = pwd_context.hash(password)
         logger.info("✅ Пароль захэширован")
         # created_at = datetime.now(UTC)
+
         # Создает пользователя
         db_user = User(
             phone_number=phone_number,
