@@ -37,5 +37,5 @@ logs_test/
 # Development files
 *.dev
 Ormatura_server.code-workspace
-src\app\routers\auth\registration\sms.py
-src\app\routers\auth\registration\smsc_api.py
+/src/app/routers/auth/registration/sms.py
+/src/app/routers/auth/registration/smsc_api.py
