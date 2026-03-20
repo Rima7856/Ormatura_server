@@ -7,6 +7,6 @@ none_router = APIRouter(prefix="/police", tags=["Police"],
                         )
 
 
-@none_router.get("/")
+@none_router.get("/", response_model=dict[str, str])
 async def root():
     return {"police": "There is no police now"}

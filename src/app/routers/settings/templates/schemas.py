@@ -9,3 +9,11 @@ class ChangePassword(BaseModel):
 
 # class ChangeUsernameResponse(BaseModel):
 #     username: UsernameStr
+
+
+class ChangePasswordResponse(BaseModel):
+    data: str
+
+
+class ChangeUsername(BaseModel):
+    new_username: str
