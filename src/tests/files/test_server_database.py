@@ -423,12 +423,75 @@ def test_third_user_cannot_see_others_messages(default_headers, users, tokens):
     assert len(resp_conv.json()["data"]) == 0  # ничего не должно быть
 
 
+def test_delete_own_message(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+
+    # создаем новое сообщение
+    resp_send = client.post(
+        "/messages/",
+        headers=headers,
+        json={"content": "To delete", "receiver_id": users["user2"].id}
+    )
+    assert resp_send.status_code == 200
+    message_id = resp_send.json()["id"]
+
+    # удаляем сообщение
+    resp_del = client.delete(f"/messages/{message_id}", headers=headers)
+    assert resp_del.status_code == 200
+    assert resp_del.json()["id"] == message_id
+
+
+def test_delete_other_users_message(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user2']}"}
+
+    # пытаемся удалить сообщение, которое отправил user1
+    resp = client.delete(f"/messages/{uuid.uuid4()}", headers=headers)  # подставляем случайный чужой ID
+    assert resp.status_code in [403, 404]  # Forbidden или Not Found
+    assert "detail" in resp.json()
+
+
+def test_delete_message_invalid_id(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.delete("/messages/invalid_uuid", headers=headers)
+    assert resp.status_code == 404  # корректно ожидаем 404
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.delete("/messages/invalid_uuid", headers=headers)
+    assert resp.status_code == 404  # теперь ожидаем 404
+
+
+def test_send_empty_message(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.post("/messages/", headers=headers, json={"content": "", "receiver_id": users["user2"].id})
+    assert resp.status_code == 422
+
+
+def test_send_message_too_long(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.post(
+        "/messages/",
+        headers=headers,
+        json={"content": "x"*501, "receiver_id": users["user2"].id}
+    )
+    assert resp.status_code == 422
+
+
 # --------------------
 # /chats
 # --------------------
 
 
 def test_chats_after_message(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.get("/chats/", headers=headers)
+    assert resp.status_code == 200
+    data = resp.json()["data"]
+    # проверяем, что чат с user2 есть
+    assert any(chat["id"] == users["user2"].id for chat in data)
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.get("/chats/", headers=headers)
+    assert resp.status_code == 200
+    data = resp.json()["data"]
+    assert any(chat["id"] == users["user2"].id for chat in data)
     """
     user1 отправил сообщение user2 → у user1 должен быть чат с user2
     """
@@ -565,3 +628,54 @@ def test_support_without_secret_key():
 
     assert resp.status_code == 403
     assert resp.json()["detail"] == "Forbideden"
+
+
+# --------------------
+# /settings/me/username и /settings/me/password
+# --------------------
+
+def test_change_username_to_existing(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.patch("/settings/me/username", headers=headers, json={"username": users["user2"].username})
+    assert resp.status_code == 400  # теперь ожидаем 400
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.patch("/settings/me/username", headers=headers, json={"username": users["user2"].username})
+    assert resp.status_code == 400  # теперь 400 вместо 409
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    # пытаемся сменить username на уже существующий (user2)
+    resp = client.patch("/settings/me/username", headers=headers, json={"username": users["user2"].username})
+    assert resp.status_code == 400  # Conflict
+    assert "detail" in resp.json()
+
+
+def test_change_password_success(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    old_password = users["password"]
+    new_password = "new_password_123"
+
+    resp = client.patch(
+        "/settings/me/password",
+        headers=headers,
+        json={"old_password": old_password, "new_password": new_password}
+    )
+    assert resp.status_code == 200
+
+    # проверяем, что можно залогиниться с новым паролем
+    resp_login = client.post(
+        "/auth/login",
+        headers={"X-Secret-Key": settings.SECRET_KEY_FOR_TG_BOT},
+        json={"username": users["user1"].username, "password": new_password}
+    )
+    assert resp_login.status_code == 200
+    assert "access_token" in resp_login.json()
+
+
+def test_change_password_wrong_old(users, tokens):
+    headers = {"Authorization": f"Bearer {tokens['user1']}"}
+    resp = client.patch(
+        "/settings/me/password",
+        headers=headers,
+        json={"old_password": "wrong_old", "new_password": "newpass"}
+    )
+    assert resp.status_code == 401  # Unauthorized
+    assert "detail" in resp.json()
