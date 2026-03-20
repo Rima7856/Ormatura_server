@@ -35,7 +35,7 @@ def update_password(user, new_password: str, db: Session = Depends(get_db)):
         return False, e
 
 
-@router.patch("/password")
+@router.patch("/password", response_model=dict[str, str])
 def change_password(new_user: ChangePassword,
                     user=Depends(get_current_user_and_update_last_seen),
                     db: Session = Depends(get_db)):
