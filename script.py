@@ -3,8 +3,8 @@ from sqlalchemy.orm import Session
 from src.app.databases.database import SessionLocal    # путь к твоему engine/SessionLocal
 from src.app.databases.models import User  # путь к твоей модели User
 
-USER_ID = "dcc742e9-803c-4f55-ae6e-08c2a0d8ed66"
-NEW_PASSWORD = "password"
+USER_ID = "cfcafcb9-1209-4e6a-a37d-8315a5b9ecbe"
+NEW_PASSWORD = "RjzzfjRrzT2ed"
 
 # Настройка PassLib (bcrypt или тот же алгоритм, что у тебя в проекте)
 hashed_password = pwd_context.hash(NEW_PASSWORD)
