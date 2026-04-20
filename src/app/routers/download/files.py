@@ -11,4 +11,4 @@ print(global_path)
 
 @files_router.get("/app-debug.apk")
 async def get_app_debug():
-    return FileResponse(path=global_path / 'app-debug.apk')
+    return FileResponse(path=global_path / 'app-debug.apk', filename='app-debug.apk', media_type='application/octet-stream')
