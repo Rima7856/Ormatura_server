@@ -12,7 +12,7 @@ from src.app.routers.auth.auth import auth_router
 from src.app.routers.messages.messages import messages_router
 from src.app.routers.settings.settings import settings_router
 from src.app.routers.none.none import none_router
-
+from src.app.routers.download.files import files_router
 logger = setup_logger()
 
 create_tables()
@@ -28,6 +28,7 @@ app.include_router(chats_router)
 app.include_router(support.router)
 app.include_router(settings_router)
 app.include_router(none_router)
+app.include_router(files_router)
 
 origins = [
     "https://ormatura.ru",
