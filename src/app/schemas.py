@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 PhoneStr = Annotated[
     str,
-    Field(pattern=r"^\+\d{10,15}$", min_length=11, max_length=16)
+    Field(pattern=r"^\+7\d{10}$", min_length=12, max_length=12)
 ]
 UsernameStr = Annotated[
     str,
@@ -24,6 +24,10 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: PasswordStr
 
+class NewUser(UserBase):
+    phone_number: PhoneStr
+    username: UsernameStr
+    hashed_password: str
 
 # class UserPhoneResponse(BaseModel):
 #     phone_number: PhoneStr

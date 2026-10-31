@@ -37,4 +37,4 @@ logs_test/
 # Development files
 *.dev
 Ormatura_server.code-workspace
-/src/app/routers/auth/registration/sms/
+#/src/app/routers/auth/registration/sms/

@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     TESTING: bool = False
     SECRET_KEY_FOR_TG_BOT: str = None
     SECRET_KEY_FOR_TOKEN: str = None
+    PHONE_NUMBER_1: str = None
+    PHONE_NUMBER_2: str = None
+    API_KEY_SMS_SEND: str = None
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",

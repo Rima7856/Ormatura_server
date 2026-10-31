@@ -6,3 +6,4 @@ exclude =
     src/core/logs,
     DATABASE_MESSENGER
     *.md
+    src/app/routers/auth/registration/sms/smsc_api.py

@@ -1,7 +1,8 @@
 from src.core.logger import setup_logger
 from fastapi import FastAPI
+from contextlib import asynccontextmanager
 from starlette.middleware.cors import CORSMiddleware
-
+import httpx
 from src.app.databases.create_tables import create_tables
 
 from src.app.routers.identify import identified_router
@@ -17,7 +18,17 @@ logger = setup_logger()
 
 create_tables()
 
-app = FastAPI(title="Ormatura API")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # startup
+    app.state.http_client = httpx.AsyncClient(timeout=10)
+    yield
+    # shutdown
+    await app.state.http_client.aclose()
+
+
+app = FastAPI(title="Ormatura API", lifespan=lifespan)
 
 
 app.include_router(identified_router.router)
