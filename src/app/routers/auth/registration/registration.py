@@ -1,11 +1,12 @@
 import logging
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Header
-from sqlalchemy.orm import Session
-from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import func, select
 
 from src.app.databases.dependencies import get_db
-from src.app.databases.database import SessionLocal
 from src.app.databases.models import User
 from src.app.routers.auth.hashing_pass import pwd_context
 from src.app.schemas import UserResponse
@@ -20,19 +21,22 @@ router = APIRouter()
 SECRET_KEY_FOR_TG_BOT, SECRET_KEY_FOR_TOKEN = settings.SECRET_KEY_FOR_TG_BOT, settings.SECRET_KEY_FOR_TOKEN
 
 
-def register_user(db: SessionLocal, phone_number: str,  # type: ignore
-                  username: str, password: str) -> tuple[int, str, any]:
-    try:
-        existing_phone_user = db.query(User).filter(User.phone_number == phone_number).first()
+async def register_user(db: AsyncSession, phone_number: str,
+                        username: str, password: str) -> tuple[int, str, Any]:
 
-        if existing_phone_user:
+    try:
+        existing_phone_user = await db.execute(select(User).where(User.phone_number == phone_number))
+
+        if existing_phone_user.scalar_one_or_none():
             return 409, "Пользователь с таким телефоном уже существует", None
 
-        existing_username = db.query(User).filter(
-            func.lower(User.username) == username.lower()
-        ).first()
+        existing_username = await db.execute(
+            select(User).where(
+                func.lower(User.username) == username.lower()
+            )
+        )
 
-        if existing_username:
+        if existing_username.scalar_one_or_none():
             return 409, "Этот username уже занят", None
 
         hashed_password = pwd_context.hash(password)
@@ -47,31 +51,35 @@ def register_user(db: SessionLocal, phone_number: str,  # type: ignore
         )
 
         db.add(db_user)
-        db.commit()
+        await db.commit()
 
-        db.refresh(db_user)
+        await db.refresh(db_user)
         logger.info(f"✅ Пользователь создан с ID: {db_user.id}")
 
         return 200, "Регистрация успешна", db_user
 
+    except IntegrityError:
+        await db.rollback()
+        logger.warning("Конфликт уникальности при регистрации")
+        return 409, "Пользователь с такими данными уже существует", None
+
     except Exception as e:
-        logger.error(f"❌ ОШИБКА при регистрации: {str(e)}")
-        logger.error(f"❌ Тип ошибки: {type(e)}")
-        db.rollback()
-        return 400, f"Внутренняя ошибка сервера: {str(e)}", None
-    # finally:
-    #     db.close()
+        await db.rollback()
+        logger.exception(f"❌ ОШИБКА при регистрации: {str(e)}")
+        logger.exception(f"❌ Тип ошибки: {type(e)}")
+        return 500, "Внутренняя ошибка сервера", None
 
 
 @router.post("/register", response_model=UserResponse)
-def register(user: UserRegister,
-             db: Session = Depends(get_db),
-             secret_key: str = Header(None, alias="X-Secret-Key")
-             ):
+async def register(
+        user: UserRegister,
+        db: AsyncSession = Depends(get_db),
+        secret_key: str = Header(None, alias="X-Secret-Key")
+):
 
     if SECRET_KEY_FOR_TG_BOT != secret_key:
-        raise HTTPException(status_code=403, detail='Forbideden')
-    status_code, message_text, user_data = register_user(
+        raise HTTPException(status_code=403, detail='Forbidden')
+    status_code, message_text, user_data = await register_user(
         db,
         user.phone_number,
         user.username,
@@ -80,5 +88,5 @@ def register(user: UserRegister,
 
     if status_code == 200:
         return user_data
-    else:
-        raise HTTPException(status_code=status_code, detail=message_text)
+
+    raise HTTPException(status_code=status_code, detail=message_text)

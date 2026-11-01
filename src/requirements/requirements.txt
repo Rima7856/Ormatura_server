@@ -33,3 +33,5 @@ pytest==9.0.2  # pytest: simple powerful testing with Python
 httpx==0.26.0 # The next generation HTTP client.
 
 transliterate  # Bi-directional transliterator for Python
+
+asyncpg==0.29.0  # An asyncio PostgreSQL driver

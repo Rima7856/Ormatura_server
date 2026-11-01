@@ -34,7 +34,7 @@ class User(Base):
     hashed_password = Column(String(255), nullable=False)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
     last_seen = Column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
-    avatar_url = Column(String or None, nullable=True, default=None)
+    avatar_url = Column(String, nullable=True, default=None)
 
     # Отношения (правильные названия)
     messages_sent = relationship("Message", foreign_keys="Message.sender_id", back_populates="sender")

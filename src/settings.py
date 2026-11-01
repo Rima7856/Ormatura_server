@@ -9,10 +9,12 @@ class Settings(BaseSettings):
     TESTING: bool = False
     SECRET_KEY_FOR_TG_BOT: str = None
     SECRET_KEY_FOR_TOKEN: str = None
+    DATABASE_URL: str = None
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
-        env_file_encoding="utf-8"
+        env_file_encoding="utf-8",
+        extra="ignore"
     )
 
 

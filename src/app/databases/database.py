@@ -1,22 +1,38 @@
-import os
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
 from src.settings import settings
+from sqlalchemy.ext.asyncio import (
+    create_async_engine,
+    async_sessionmaker,
+    AsyncSession,
+)
+from sqlalchemy.orm import declarative_base
 
-current_dir = os.path.dirname(os.path.abspath(__file__))
-project_root = os.path.abspath(os.path.join(current_dir, '../../..'))
+DATABASE_URL = settings.DATABASE_URL
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not configured")
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://",
+        "postgresql+asyncpg://",
+        1,
+    )
 
-name_directory_mess = 'DATABASE_MESSENGER' if not settings.TESTING else 'DATABASE_MESSENGER_TEST'
-db_path = os.path.join(project_root, name_directory_mess, 'messenger.db')
+if not DATABASE_URL.startswith("postgresql+asyncpg://"):
+    raise RuntimeError(
+        "Only PostgreSQL with asyncpg is supported"
+    )
 
-# Создаем папку databases если её нет
-os.makedirs(os.path.dirname(db_path), exist_ok=True)
-
-DATABASE_URL = f"sqlite:///{db_path}"
-engine = create_engine(
-    DATABASE_URL, connect_args={"check_same_thread": False}
+engine = create_async_engine(
+    DATABASE_URL,
+    echo=settings.DEBUG,
+    pool_pre_ping=True,
 )
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+AsyncSessionLocal = async_sessionmaker(
+    bind=engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+    autoflush=False,
+)
+
 
 Base = declarative_base()
