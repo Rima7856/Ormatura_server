@@ -1,5 +1,5 @@
 from src.settings import settings
-from src.tests.files.SET.__init__ import client
+from src.tests.files.SET import client
 
 SECRET_KEY_FOR_TG_BOT = settings.SECRET_KEY_FOR_TG_BOT
 HEADERS = {"X-Secret-Key": SECRET_KEY_FOR_TG_BOT}

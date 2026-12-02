@@ -1,7 +1,8 @@
 import logging
 
 from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.app.routers.users.templates.schemas import UserListResponse
 from src.app.databases import models
@@ -16,5 +17,8 @@ router = APIRouter()
 
 
 @router.get("/", response_model=UserListResponse)
-def get_users(db: Session = Depends(get_db)):
-    return {'data': db.query(models.User).all()}
+async def get_users(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(models.User))
+    users = result.scalars().all()
+
+    return {'data': users}

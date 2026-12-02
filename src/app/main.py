@@ -2,7 +2,7 @@ from src.core.logger import setup_logger
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
-from src.app.databases.create_tables import create_tables
+# from src.app.databases.create_tables import create_tables
 
 from src.app.routers.identify import identified_router
 from src.app.routers.users.users import users_router
@@ -15,7 +15,7 @@ from src.app.routers.none.none import none_router
 from src.app.routers.download.files import files_router
 logger = setup_logger()
 
-create_tables()
+# create_tables()
 
 app = FastAPI(title="Ormatura API")
 

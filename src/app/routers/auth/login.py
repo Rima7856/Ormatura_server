@@ -1,7 +1,8 @@
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 import jwt
 from datetime import datetime, timedelta, UTC
@@ -10,7 +11,7 @@ from src.app.routers.auth.templates.schemas import UserResponseLogin
 from src.app.schemas import UserCreate
 from src.app.databases.models import User
 from src.app.databases.dependencies import get_db
-from src.app.routers.auth.hashing_pass import pwd_context
+from src.app.routers.auth.hashing_pass import verify_password
 from src.settings import settings
 
 logger = logging.getLogger("ormatura")
@@ -33,10 +34,10 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None):
 
 
 @router.post("/login", response_model=UserResponseLogin)
-def login(user: UserCreate, db: Session = Depends(get_db)):
-    db_user = db.query(User).filter(User.username == user.username).first()
-    if not db_user or not pwd_context.verify(user.password, db_user.hashed_password):
+async def login(user: UserCreate, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(User).where(User.username == user.username))
+    db_user = result.scalar_one_or_none()
+    if not db_user or not await verify_password(user.password, db_user.hashed_password):
         raise HTTPException(status_code=401, detail="Неверный логин или пароль")
-
     token = create_access_token({"sub": db_user.id})
     return {"access_token": token, "token_type": "bearer"}

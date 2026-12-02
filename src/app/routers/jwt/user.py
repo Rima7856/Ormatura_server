@@ -1,6 +1,6 @@
-from sqlalchemy.orm import Session
 import jwt
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import Depends, HTTPException, status
 
@@ -14,9 +14,9 @@ security = HTTPBearer()
 logger = logging.getLogger("ormatura")
 
 
-def get_current_user(
+async def get_current_user(
         credentials: HTTPAuthorizationCredentials = Depends(security),
-        db: Session = Depends(get_db)
+        db: AsyncSession = Depends(get_db)
 ):
     token = credentials.credentials
 
@@ -32,7 +32,8 @@ def get_current_user(
             )
 
         stmt = select(models.User).where(models.User.id == user_id_str)
-        user = db.scalar(stmt)
+        result = await db.execute(stmt)
+        user = result.scalar_one_or_none()
 
         if not user:
             raise HTTPException(

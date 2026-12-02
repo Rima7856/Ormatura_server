@@ -28,3 +28,4 @@ DATABASE_MESSENGER_TEST
 .gitignore
 logs
 logs_test
+.env

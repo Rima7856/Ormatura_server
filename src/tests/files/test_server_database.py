@@ -1,4 +1,5 @@
 import uuid
+import asyncio
 import pytest
 from datetime import datetime
 
@@ -15,10 +16,18 @@ from src.tests.files.SET.register_default_user import register_default_user
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_db():
-    Base.metadata.drop_all(engine)
-    Base.metadata.create_all(engine)
+    async def init_db():
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+            await conn.run_sync(Base.metadata.create_all)
+
+    asyncio.run(init_db())
     yield
-    Base.metadata.drop_all(engine)
+    async def cleanup_db():
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+    asyncio.run(cleanup_db())
+
 
 
 @pytest.fixture(scope="module")
@@ -301,8 +310,10 @@ def test_my_messages(tokens):
         headers=headers)
 
     assert resp.status_code == 200
-    assert any(m["content"] == "Привет" for m in resp.json()["data"])
-
+    assert any(
+        m["content"] == "Привет"
+        for m in resp.json()["data"]
+    )
 
 def test_my_messages_invalid_token(users, tokens):
     headers = {

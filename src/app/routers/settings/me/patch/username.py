@@ -2,7 +2,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPBearer
-from sqlalchemy.orm import Session
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
 
 from src.app.schemas import UserBase  # , UsernameStr
@@ -19,25 +19,26 @@ logger.info('Router starting')
 router = APIRouter()
 
 
-def update_username(user, new_username: str, db: Session = Depends(get_db)):
+async def update_username(user, new_username: str, db: AsyncSession):
     if not user:
         return False, "Пользователь не найден"  # пользователь не найден
     user.username = new_username
 
     try:
-        db.commit()
+        await db.commit()
         return True, new_username
     except IntegrityError:
+        await db.rollback()
         return False, "Username уже существует"
 
 
 @router.patch("/username", response_model=UserBase)
-def change_username(new_user: UserBase,
+async def change_username(new_user: UserBase,
                     user=Depends(get_current_user_and_update_last_seen),
-                    db: Session = Depends(get_db)):
+                    db: AsyncSession = Depends(get_db)):
     new_username = new_user.username
 
-    status, error = update_username(user, new_username, db)
+    status, error = await update_username(user, new_username, db)
     if not status:
         raise HTTPException(status_code=400, detail=error)
 
