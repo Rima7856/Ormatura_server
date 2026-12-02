@@ -14,7 +14,7 @@ settings_me = APIRouter(prefix="/me")
 
 
 @settings_me.get('/', response_model=UserResponse)
-def info_me(user=Depends(get_current_user_and_update_last_seen)
+async def info_me(user=Depends(get_current_user_and_update_last_seen)
             ):
     if not user:
         raise HTTPException(status_code=401, detail="Invalid token")

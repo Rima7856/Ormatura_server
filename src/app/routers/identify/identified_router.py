@@ -16,10 +16,10 @@ class HealthResponse(BaseModel):
 
 
 @router.get("/", response_model=StatusResponse)
-def read_root():
+async def read_root():
     return StatusResponse(Status="Server is running")
 
 
 @router.get("/health", response_model=HealthResponse)
-def health_check():
+async def health_check():
     return HealthResponse(status="ok")

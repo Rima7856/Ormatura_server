@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 
 from src.app.databases.dependencies import get_db
 from src.app.databases.models import User
-from src.app.routers.auth.hashing_pass import pwd_context
+from src.app.routers.auth.hashing_pass import hash_password
 from src.app.schemas import UserResponse
 from src.app.routers.auth.templates.schemas import UserRegister
 from src.settings import settings
@@ -39,7 +39,7 @@ async def register_user(db: AsyncSession, phone_number: str,
         if existing_username.scalar_one_or_none():
             return 409, "Этот username уже занят", None
 
-        hashed_password = pwd_context.hash(password)
+        hashed_password = await hash_password(password)
         logger.info("✅ Пароль захэширован")
         # created_at = datetime.now(UTC)
 

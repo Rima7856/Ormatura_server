@@ -1,10 +1,10 @@
 import logging
-
+import asyncio
 from src.app.routers.support.templates.shemas import Support
 from fastapi import APIRouter, HTTPException, Header
 from datetime import datetime
 from src.settings import settings
-
+import os
 
 SECRET_KEY_FOR_TG_BOT = settings.SECRET_KEY_FOR_TG_BOT
 
@@ -24,13 +24,13 @@ def save_suggestion(user_id: int,
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     text = f"[{timestamp}] User @{username} {user_first_ser_names} id({user_id}) ----  {text}\n"
-
+    os.makedirs(os.path.dirname(filename), exist_ok=True)
     with open(filename, "a", encoding="utf-8") as file:
         file.write(text)
 
 
 @router.post("/", response_model=Support)
-def supping_you(user: Support,
+async def supping_you(user: Support,
                 secret_key: str = Header(None, alias="X-Secret-Key")
                 ) -> Support:
 
@@ -38,6 +38,5 @@ def supping_you(user: Support,
         raise HTTPException(status_code=403, detail='Forbideden')
     user_id, username, user_first_ser_names, text = user.user_id, user.username, user.user_first_ser_names, user.text
 
-    save_suggestion(user_id, username, user_first_ser_names, text)
-
+    await asyncio.to_thread(save_suggestion, user_id, username, user_first_ser_names, text)
     return user
